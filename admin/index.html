@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — Setia Teguh Services</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1F15">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STS Admin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#0B1F15;--bg2:#10291C;--card:#143323;--card2:#1A3E2B;--line:#24503A;--tx:#EEF4EF;--mute:#93AE9C;--leaf:#3BB54A;--leaf2:#7FDC8A;
+  --amber:#F2B33D;--rust:#EF6F4E;--blue:#6EA8FF;--violet:#C4A7FF;--teal:#5EEAD4;
+  --fh:"Archivo",system-ui,sans-serif;--fb:"Public Sans",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--fb);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fh);font-stretch:78%;margin:0;line-height:1.05}
+.hide{display:none!important}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--fm)}
+
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.lg{width:min(360px,100%);text-align:center}
+.lg img{height:84px;margin:0 auto 14px;display:block}
+.lg h1{font-size:28px;text-transform:uppercase}
+.lg p{color:var(--mute);margin:6px 0 22px}
+.pin{width:100%;height:60px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);text-align:center;font:700 26px var(--fm);letter-spacing:.5em}
+.pin:focus{outline:none;border-color:var(--leaf)}
+.lg label{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;text-decoration:none;background:var(--card2);color:var(--tx)}
+.btn.go{background:var(--leaf);color:#06210F}
+.btn.wa{background:#1FAF54;color:#fff}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.lerr{color:var(--rust);min-height:20px;margin-top:10px;font-weight:600}
+
+/* app shell */
+header.bar{position:sticky;top:0;z-index:20;background:rgba(11,31,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;max-width:1100px;margin:0 auto}
+.bar img{height:34px}
+.bar b{font:800 15px/1.1 var(--fh);font-stretch:80%;text-transform:uppercase}
+.bar small{display:block;color:var(--mute);font:600 11px var(--fm)}
+.bar .sp{flex:1}
+.ibtn{width:40px;height:40px;border-radius:10px;border:0;background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ibtn svg{width:20px;height:20px}
+.demo{font:700 10.5px var(--fm);letter-spacing:.08em;background:var(--amber);color:#2A1C00;padding:5px 8px;border-radius:6px}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 110px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg2);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--mute);cursor:pointer;position:relative}
+nav.tabs svg{width:22px;height:22px}
+nav.tabs button[aria-selected=true]{color:var(--leaf2)}
+nav.tabs .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--rust);color:#fff;font:700 10.5px/1 var(--fm);padding:3px 5px;border-radius:999px}
+@media(min-width:900px){nav.tabs{position:sticky;top:58px;max-width:1100px;margin:0 auto;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px;background:transparent;border:0;padding:10px 16px 0}
+  nav.tabs button{flex-direction:row;font-size:14px;padding:10px 14px;border-radius:10px}nav.tabs button[aria-selected=true]{background:var(--card)}nav.tabs .badge{position:static}main{padding-bottom:40px}}
+
+h2.sec{font-size:22px;text-transform:uppercase;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+h2.sec .n{font:700 12px var(--fm);background:var(--card2);padding:4px 8px;border-radius:999px;color:var(--mute)}
+.hello{font:800 30px/1 var(--fh);font-stretch:72%;text-transform:uppercase}
+.sub{color:var(--mute);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border-radius:14px;padding:14px}
+.stat b{display:block;font:850 30px/1 var(--fh);font-stretch:72%}
+.stat span{color:var(--mute);font-size:12.5px;font-weight:600}
+.empty{background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--mute);text-align:center;font-size:14px}
+
+/* job card */
+.list{display:grid;gap:10px}
+@media(min-width:900px){.list{grid-template-columns:repeat(2,1fr)}}
+.job{background:var(--card);border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent;text-align:left;width:100%;display:block}
+.job:hover{border-color:var(--line)}
+.job .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.job .ref{font:700 12.5px var(--fm);color:var(--mute)}
+.job .nm{font:800 19px/1.15 var(--fh);font-stretch:85%;margin-top:6px}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:#C9D8CD}
+.job .meta span{display:inline-flex;gap:6px;align-items:center}
+.job .meta svg{width:15px;height:15px;color:var(--mute)}
+.job .warn{margin-top:8px;font-size:13px;color:var(--amber);font-weight:600}
+.job .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill{font:700 11px/1 var(--fm);padding:6px 8px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.s-baru{background:#3A2A08;color:var(--amber)}
+.s-dihubungi{background:#122A4A;color:var(--blue)}
+.s-sebut{background:#2B2150;color:var(--violet)}
+.s-disahkan{background:#0E3A22;color:var(--leaf2)}
+.s-packing{background:#0D3A36;color:var(--teal)}
+.s-dalam{background:#0D3A36;color:var(--teal)}
+.s-selesai{background:#26302A;color:#C9D8CD}
+.s-batal{background:#3A1A14;color:var(--rust)}
+
+/* schedule */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dcell{background:var(--card);border:1.5px solid transparent;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer}
+.dcell[aria-pressed=true]{border-color:var(--leaf)}
+.dcell .w{font:700 10.5px var(--fm);color:var(--mute);text-transform:uppercase}
+.dcell .d{font:850 22px/1.1 var(--fh);font-stretch:72%}
+.dcell .cap{display:flex;gap:3px;justify-content:center;margin-top:6px}
+.dcell .cap i{width:12px;height:5px;border-radius:3px;background:var(--line)}
+.dcell .cap i.on{background:var(--leaf)}
+.dcell.full .cap i.on{background:var(--rust)}
+.dcell.closed{background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--bg2) 6px 12px)}
+.dcell.closed .cap{font:700 10px var(--fm);color:var(--rust)}
+.dcell.today .w{color:var(--leaf2)}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
+.dayhead h3{font-size:20px;text-transform:uppercase}
+
+/* search */
+.search{display:flex;gap:8px}
+.search input{flex:1;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);padding:0 14px}
+.search input:focus{outline:none;border-color:var(--leaf)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.fchips button{flex:none;border:1.5px solid var(--line);background:none;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.fchips button[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+
+/* report */
+.rgrid{display:grid;gap:12px}
+@media(min-width:900px){.rgrid{grid-template-columns:1fr 1fr}}
+.rcard{background:var(--card);border-radius:14px;padding:16px}
+.rcard h3{font-size:17px;text-transform:uppercase;margin-bottom:12px}
+.bar-row{display:grid;grid-template-columns:140px 1fr 34px;gap:10px;align-items:center;margin-bottom:8px;font-size:13.5px}
+.bar-row .tr{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.bar-row .tr i{display:block;height:100%;background:var(--leaf);border-radius:5px}
+.bar-row b{text-align:right;font-family:var(--fm)}
+.mpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mpick select{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);padding:0 10px}
+
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg2);border-radius:20px 20px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease,visibility 0s .25s;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s ease}
+@media(min-width:900px){.drawer{left:auto;top:0;width:480px;max-height:none;border-radius:0;transform:translateX(105%)}.drawer.on{transform:none}}
+.drawer .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 12px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dh h2{font-size:26px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;margin:16px 0;font-size:14px}
+.kv dt{color:var(--mute);font-weight:600}
+.kv dd{margin:0;word-break:break-word}
+.edit{display:grid;gap:12px;background:var(--card);border-radius:14px;padding:14px;margin-top:6px}
+.edit label{display:block;font-weight:700;font-size:13px;color:var(--mute);margin-bottom:5px}
+.edit input,.edit select,.edit textarea{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);padding:9px 12px}
+.edit textarea{min-height:76px;resize:vertical}
+.edit .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tpl{display:grid;gap:8px;margin-top:14px}
+.tpl a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700;font-size:14px}
+.tpl a small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.tpl a.dis{opacity:.45;pointer-events:none}
+.tpl a .ok{color:var(--leaf2);font:600 11px var(--fm)}
+h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.2s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:var(--rust);color:#fff}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-ref" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 15h18l-2.5 5h-13zM6 15V9h12v6M12 9V4"/></symbol>
+</svg>
+
+<section id="login">
+  <form class="lg" id="loginForm">
+    <img src="icons/icon-192.png" alt="SETIALOG" width="84" height="84" style="border-radius:20px">
+    <h1>Dashboard Admin</h1>
+    <p>Setia Teguh Services</p>
+    <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" aria-label="PIN admin" maxlength="8">
+    <label><input type="checkbox" id="remember" checked> Ingat PIN pada telefon ini</label>
+    <button class="btn go full" type="submit" id="loginBtn">Masuk</button>
+    <div class="lerr" id="lerr" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <header class="bar"><div class="in">
+    <img src="../img/logo-white.png" alt="" width="47" height="34">
+    <div><b>Setia Teguh</b><small id="sync">—</small></div>
+    <span class="demo hide" id="demoTag">MOD DEMO</span>
+    <span class="sp"></span>
+    <button class="ibtn" id="refresh" aria-label="Refresh"><svg><use href="#i-ref"/></svg></button>
+    <button class="ibtn" id="logout" aria-label="Keluar"><svg><use href="#i-out"/></svg></button>
+  </div></header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="act" aria-selected="true"><svg><use href="#i-bell"/></svg>Tindakan<span class="badge hide" id="badge"></span></button>
+    <button role="tab" data-v="sched" aria-selected="false"><svg><use href="#i-cal"/></svg>Jadual Packing</button>
+    <button role="tab" data-v="all" aria-selected="false"><svg><use href="#i-list"/></svg>Semua</button>
+    <button role="tab" data-v="rep" aria-selected="false"><svg><use href="#i-chart"/></svg>Laporan</button>
+  </nav>
+  <main id="view"></main>
+</div>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Butiran permohonan"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  /* ===== Tetapan ===== */
+  var API = "";                 /* URL Web app Apps Script (sama dengan SHEET_URL di index.html). Kosong = mod demo */
+  var WA_BIZ = "014-679 5035";
+  var TZ = "Asia/Kuala_Lumpur";
+  /* =================== */
+
+  var $=function(id){return document.getElementById(id);};
+  var HARI=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"], HS=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"];
+  var BLN=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"], BULAN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+  var STATUSES=["Baru","Dihubungi","Sebut harga dihantar","Disahkan","Packing selesai","Dalam penghantaran","Selesai","Batal"];
+  var OPEN_ST=["Baru","Dihubungi","Sebut harga dihantar","Disahkan"];
+  var PIN="", D=null, VIEW="act", Q="", FST="", DSEL=null, REPM=null, SEL=null, DEMO=!API;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function addDays(iso,n){var d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+  function dObj(iso){var p=iso.split("-").map(Number);return {y:p[0],m:p[1],d:p[2],w:new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()};}
+  function dShort(iso){if(!iso)return "—";var o=dObj(iso);return HS[o.w]+", "+o.d+" "+BLN[o.m-1];}
+  function dLong(iso){if(!iso)return "—";var o=dObj(iso);return HARI[o.w]+", "+o.d+" "+BULAN[o.m-1]+" "+o.y;}
+  function waNum(t){var d=String(t).replace(/\D/g,"");if(d.charAt(0)==="0")d="6"+d;return d;}
+  function first(n){return String(n).trim().toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});}
+  function rm(n){return "RM"+Number(n||0).toLocaleString("en-MY",{minimumFractionDigits:0,maximumFractionDigits:2});}
+  function stCls(s){return "s-"+String(s).split(" ")[0].toLowerCase();}
+  function todayKL(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+  var toastT;function toast(m,bad){var t=$("toast");t.textContent=m;t.className="toast on"+(bad?" bad":"");clearTimeout(toastT);toastT=setTimeout(function(){t.className="toast";},2600);}
+  function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+  function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+
+  /* ---------- server / demo ---------- */
+  function api(body){
+    if(DEMO) return demoApi(body);
+    body.action="dash"; body.pin=PIN;
+    return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
+      .then(function(r){return r.json();},function(){throw "Tiada sambungan internet. Cuba lagi.";})
+      .then(function(j){if(!j||!j.ok){var e=(j&&j.error)||"Ralat server.";if(j&&j.auth===false)e={auth:false,msg:e};throw e;}return j;});
+  }
+  var DEMO_DB=null;
+  function demoData(){
+    var t=todayKL(), names=["Mohd Faizal bin Rahman","Nurul Aina binti Yusof","Kapt. Hairul Anuar","Siti Mariam Abdullah","Jeffrey Gimbang","Azlan Shah bin Omar","Rosnah binti Ahmad","Daniel Wong Kah Seng","Norhayati Saidin","Mohd Rizal Jamil","Farah Diyana","Ag. Hamdan Ag. Ali","Wan Nor Izzati","Shahrul Nizam","Juliana Mojuntin","Haziq Firdaus"];
+    var routes=[["Kota Kinabalu, Sabah","Kajang, Selangor"],["Sandakan, Sabah","Shah Alam, Selangor"],["Labuan","Lumut, Perak"],["Tawau, Sabah","Kuching, Sarawak"],["Kota Kinabalu, Sabah","Johor Bahru, Johor"],["Penampang, Sabah","Seremban, N. Sembilan"],["Putatan, Sabah","Kuantan, Pahang"],["Kota Kinabalu, Sabah","Alor Setar, Kedah"]];
+    var svcs=[["Barang rumah"],["Barang rumah","Motosikal"],["Motosikal"],["Kereta"],["Barang rumah","Kereta"],["Barang pejabat"],["Sewa lori"],["Barang rumah","Motosikal","Kereta"],["Stor / gudang"]];
+    var kats=["Kakitangan kerajaan","Kakitangan kerajaan","Kakitangan kerajaan","Swasta","Persendirian"];
+    var models=["Honda Wave 125","Yamaha Y15ZR","Perodua Myvi 2019","Proton X50","Toyota Vios 2017","Honda EX5"];
+    var rows=[], seed=7; function rnd(n){seed=(seed*9301+49297)%233280;return Math.floor(seed/233280*n);}
+    var cnt={};
+    for(var i=0;i<46;i++){
+      var off=rnd(70)-42, date=addDays(t,off); if((cnt[date]||0)>=2){date=addDays(date,1);} cnt[date]=(cnt[date]||0)+1;
+      var masa=addDays(date,-(3+rnd(14))), s=svcs[rnd(svcs.length)], r=routes[rnd(routes.length)], st;
+      if(date<t) st=["Selesai","Selesai","Dalam penghantaran","Packing selesai","Batal","Selesai"][rnd(6)];
+      else if(off<4) st=["Disahkan","Disahkan","Sebut harga dihantar"][rnd(3)];
+      else st=["Baru","Baru","Dihubungi","Sebut harga dihantar","Disahkan"][rnd(5)];
+      var veh=s.indexOf("Motosikal")>-1||s.indexOf("Kereta")>-1, moto=s.indexOf("Motosikal")>-1;
+      var harga=["Sebut harga dihantar","Disahkan","Packing selesai","Dalam penghantaran","Selesai"].indexOf(st)>-1?(s.length===1&&moto?800:1500+rnd(40)*150):"";
+      var o=dObj(date);
+      rows.push({row:i+2,masa:masa+" "+(9+rnd(10))+":"+("0"+rnd(60)).slice(-2),ref:"STS-"+("0"+o.d).slice(-2)+("0"+o.m).slice(-2)+"-"+"ABCDEFGHJKLMNPQRSTUVWXYZ23456789".substr(rnd(28),4),status:st,
+        nama:names[rnd(names.length)],tel:"01"+(rnd(9)+1)+"-"+(1000000+rnd(8999999)),email:rnd(3)?"":"contoh@email.com",kategori:kats[rnd(kats.length)],servis:s.join(", "),
+        dari:r[0],ke:r[1],date:date,rumah:s.indexOf("Barang rumah")>-1?["Apartment 1–2 bilik","Teres 1 tingkat","Teres 2 tingkat","Apartment 3 bilik ke atas"][rnd(4)]:(s.indexOf("Barang pejabat")>-1?"Pejabat":""),
+        anggaran:s.indexOf("Barang rumah")>-1?["3 bilik, sofa, peti ais, mesin basuh","±25 kotak + katil queen","perabot penuh rumah 2 tingkat"][rnd(3)]:"",
+        model:veh?models[moto?rnd(2)*5:2+rnd(3)]:"",plat:veh?["SAB 1234 A","SA 8821 B","SS 501 C"][rnd(3)]:"",cc:moto?(rnd(4)?"Bawah 150cc":"150cc ke atas"):"",
+        catatan:rnd(3)?"":"Rumah tingkat 3 tiada lif",harga:harga,kapal:["Dalam penghantaran","Selesai","Packing selesai"].indexOf(st)>-1?addDays(date,4):"",nota:"",upd:"",wa:""});
+    }
+    var w=rows[3],wd=addDays(t,6),wo=dObj(wd); w.nota="⚠ Tarikh packing dah penuh/tutup masa permohonan dihantar — perlu tukar tarikh."; w.status="Baru"; w.date=wd; w.harga=""; w.kapal=""; w.masa=addDays(t,-1)+" 20:14"; w.ref="STS-"+("0"+wo.d).slice(-2)+("0"+wo.m).slice(-2)+"-K7QM";
+    return {ok:true,business:"Setia Teguh Services",today:t,capacity:2,statuses:STATUSES,bookings:rows,closed:[{date:addDays(t,9),sebab:"Cuti umum"}]};
+  }
+  function demoApi(b){
+    return new Promise(function(res){setTimeout(function(){
+      if(!DEMO_DB) DEMO_DB=demoData();
+      if(b.op==="data") return res(JSON.parse(JSON.stringify(DEMO_DB)));
+      if(b.op==="update"){var x=DEMO_DB.bookings.filter(function(r){return r.row===b.row;})[0];var f=b.fields||{};
+        ["status","harga","kapal","date","nota"].forEach(function(k){if(f[k]!=null)x[k]=f[k];}); if(f.wa)x.wa=(x.wa?x.wa+" | ":"")+f.wa; return res({ok:true});}
+      if(b.op==="close"){DEMO_DB.closed.push({date:b.date,sebab:"Ditutup oleh admin"});return res({ok:true});}
+      if(b.op==="open"){DEMO_DB.closed=DEMO_DB.closed.filter(function(c){return c.date!==b.date;});return res({ok:true});}
+      res({ok:false,error:"?"});},250);});
+  }
+
+  /* ---------- login ---------- */
+  $("loginForm").addEventListener("submit",function(e){e.preventDefault();PIN=$("pin").value.trim();if(!PIN){$("lerr").textContent="Masukkan PIN.";return;}
+    $("loginBtn").disabled=true;$("lerr").textContent="";
+    loadData(true).then(function(){if($("remember").checked)store("sts_pin",PIN);$("login").classList.add("hide");$("app").classList.remove("hide");})
+      .catch(function(err){$("lerr").textContent=(err&&err.msg)||err;}).then(function(){$("loginBtn").disabled=false;});});
+  $("logout").addEventListener("click",function(){store("sts_pin",null);PIN="";D=null;$("app").classList.add("hide");$("login").classList.remove("hide");$("pin").value="";});
+  $("refresh").addEventListener("click",function(){loadData();});
+  if(DEMO){$("demoTag").classList.remove("hide");}
+
+  function loadData(first){
+    var ic=$("refresh").querySelector("svg"); ic.classList.add("spin");
+    return api({op:"data"}).then(function(j){D=j;D.bookings.forEach(function(b){b.harga=b.harga===""||b.harga==null?"":Number(b.harga);});
+      $("sync").textContent="Dikemas kini "+new Date().toLocaleTimeString("ms-MY",{hour:"2-digit",minute:"2-digit"});render();})
+      .catch(function(e){if(e&&e.auth===false){store("sts_pin",null);if(!first){$("logout").click();}throw e;}if(!first)toast(e&&e.msg||e,true);else throw e;})
+      .then(function(){ic.classList.remove("spin");},function(e){ic.classList.remove("spin");throw e;});
+  }
+
+  /* ---------- kiraan ---------- */
+  function by(a,b){return (a.date||"").localeCompare(b.date||"");}
+  function closedSet(){var s={};(D.closed||[]).forEach(function(c){s[c.date]=c.sebab||"Ditutup";});return s;}
+  function groups(){
+    var B=D.bookings,t=D.today,tm=addDays(t,1);
+    return {
+      tukar:B.filter(function(b){return /⚠/.test(b.nota)&&b.status!=="Batal"&&b.status!=="Selesai";}).sort(by),
+      baru:B.filter(function(b){return b.status==="Baru"&&!/⚠/.test(b.nota);}).sort(function(a,b){return a.masa.localeCompare(b.masa);}),
+      esok:B.filter(function(b){return b.date===tm&&b.status==="Disahkan";}),
+      tunggu:B.filter(function(b){return b.status==="Sebut harga dihantar"&&b.date>=t;}).sort(by),
+      lapuk:B.filter(function(b){return b.date<t&&OPEN_ST.indexOf(b.status)>-1;}).sort(by).reverse()
+    };
+  }
+
+  /* ---------- komponen ---------- */
+  function card(b,extra){
+    return '<button type="button" class="job" data-row="'+b.row+'"><div class="h"><span class="ref">'+esc(b.ref)+'</span><span class="pill '+stCls(b.status)+'">'+esc(b.status)+'</span></div>'+
+      '<div class="nm">'+esc(first(b.nama))+'</div>'+
+      '<div class="meta"><span><svg><use href="#i-box"/></svg>'+esc(b.servis)+'</span><span><svg><use href="#i-route"/></svg>'+esc(b.dari.split(",")[0])+' → '+esc(b.ke.split(",")[0])+'</span>'+
+      '<span><svg><use href="#i-cal"/></svg>'+dShort(b.date)+'</span>'+(b.harga!==""?'<span><b>'+rm(b.harga)+'</b></span>':'')+(b.kapal?'<span><svg><use href="#i-ship"/></svg>'+dShort(b.kapal)+'</span>':'')+'</div>'+
+      (/⚠/.test(b.nota)?'<div class="warn">⚠ Tarikh penuh semasa dihantar — perlu tukar tarikh</div>':'')+(extra||'')+'</button>';
+  }
+  function sec(title,arr,emptyTxt,extra){
+    return '<h2 class="sec">'+title+' <span class="n">'+arr.length+'</span></h2>'+(arr.length?'<div class="list">'+arr.map(function(b){return card(b,extra&&extra(b));}).join("")+'</div>':'<div class="empty">'+emptyTxt+'</div>');
+  }
+
+  function render(){
+    var g=groups(),n=g.tukar.length+g.baru.length+g.esok.length+g.lapuk.length;
+    $("badge").textContent=n;$("badge").classList.toggle("hide",!n);
+    document.querySelectorAll("nav.tabs button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-v")===VIEW);});
+    var v=$("view");
+    if(VIEW==="act") v.innerHTML=viewAct(g); else if(VIEW==="sched") v.innerHTML=viewSched(); else if(VIEW==="all") v.innerHTML=viewAll(); else v.innerHTML=viewRep();
+    if(VIEW==="all"){var s=$("q");s.value=Q;s.addEventListener("input",function(){Q=s.value;var p=s.selectionStart;$("allList").innerHTML=allList();});}
+    if(VIEW==="rep"){$("mSel").addEventListener("change",function(){REPM=this.value;render();});$("csvBtn").addEventListener("click",csv);}
+  }
+  function viewAct(g){
+    var t=D.today,B=D.bookings,m=t.slice(0,7),ws=addDays(t,-((dObj(t).w+6)%7));
+    var wk=B.filter(function(b){return b.date>=ws&&b.date<=addDays(ws,6)&&b.status!=="Batal";}).length;
+    var cf=B.filter(function(b){return b.date.slice(0,7)===m&&["Disahkan","Packing selesai","Dalam penghantaran","Selesai"].indexOf(b.status)>-1;});
+    var val=cf.reduce(function(s,b){return s+(Number(b.harga)||0);},0);
+    var h='<div class="hello">'+(DEMO?'Demo · ':'')+dLong(t)+'</div><div class="sub">'+(g.baru.length?'Ada '+g.baru.length+' permohonan baru belum dihubungi.':'Semua permohonan baru dah dihubungi 👍')+'</div>'+
+      '<div class="stats"><div class="stat"><b>'+g.baru.length+'</b><span>Permohonan baru</span></div><div class="stat"><b>'+wk+'</b><span>Job packing minggu ni</span></div>'+
+      '<div class="stat"><b>'+cf.length+'</b><span>Disahkan bulan ni</span></div><div class="stat"><b>'+rm(val)+'</b><span>Nilai disahkan bulan ni</span></div></div>';
+    if(g.tukar.length) h+=sec("⚠ Perlu tukar tarikh",g.tukar,"");
+    h+=sec("Baru — belum dihubungi",g.baru,"Tiada permohonan baru.");
+    h+=sec("Packing esok",g.esok,"Tiada job packing esok.");
+    h+=sec("Tunggu jawapan sebut harga",g.tunggu,"Tiada sebut harga yang menunggu jawapan.");
+    if(g.lapuk.length) h+=sec("Tarikh dah lepas — kemas kini status",g.lapuk,"");
+    return h;
+  }
+  function viewSched(){
+    var t=D.today,cs=closedSet(),cnt={};D.bookings.forEach(function(b){if(b.status!=="Batal")cnt[b.date]=(cnt[b.date]||0)+1;});
+    if(!DSEL) DSEL=t;
+    var start=addDays(t,-((dObj(t).w+6)%7)), h='<div class="hello">Jadual packing</div><div class="sub">Kapasiti '+D.capacity+' job sehari. Tekan tarikh untuk lihat job atau tutup tarikh.</div>';
+    for(var w=0;w<5;w++){
+      if(w===0)h+='<h2 class="sec">Minggu ni</h2>';else if(w===1)h+='<h2 class="sec">Akan datang</h2>';
+      h+='<div class="strip" style="margin-bottom:6px">';
+      for(var i=0;i<7;i++){var d=addDays(start,w*7+i),o=dObj(d),c=cnt[d]||0,cl=cs[d];
+        var bars="";for(var k=0;k<D.capacity;k++)bars+='<i class="'+(k<c?'on':'')+'"></i>';
+        h+='<button type="button" class="dcell'+(c>=D.capacity?' full':'')+(cl?' closed':'')+(d===t?' today':'')+'" data-d="'+d+'" aria-pressed="'+(d===DSEL)+'" style="'+(d<t?'opacity:.45':'')+'"><div class="w">'+HS[o.w]+'</div><div class="d">'+o.d+'</div><div class="cap">'+(cl?'TUTUP':bars)+'</div></button>';}
+      h+='</div>';
+    }
+    var jobs=D.bookings.filter(function(b){return b.date===DSEL&&b.status!=="Batal";}),cl=cs[DSEL];
+    h+='<div class="dayhead"><h3>'+dLong(DSEL)+' · '+jobs.length+'/'+D.capacity+'</h3>'+(DSEL>=t?'<button type="button" class="btn sm '+(cl?'go':'ghost')+'" id="toggleDay" data-op="'+(cl?'open':'close')+'">'+(cl?'Buka semula tarikh':'Tutup tarikh ni')+'</button>':'')+'</div>';
+    if(cl)h+='<div class="empty" style="margin-bottom:10px">Tarikh ni ditutup: '+esc(cl)+'. Customer tak boleh pilih tarikh ni dalam borang.</div>';
+    h+=jobs.length?'<div class="list">'+jobs.map(function(b){return card(b);}).join("")+'</div>':'<div class="empty">Tiada job packing pada tarikh ni.</div>';
+    return h;
+  }
+  function match(b){var q=Q.trim().toLowerCase();if(FST&&b.status!==FST)return false;if(!q)return true;
+    return [b.ref,b.nama,b.tel,b.plat,b.dari,b.ke,b.servis].join(" ").toLowerCase().indexOf(q)>-1||String(b.tel).replace(/\D/g,"").indexOf(q.replace(/\D/g,"")||"#")>-1;}
+  function allList(){var a=D.bookings.filter(match).sort(function(x,y){return y.masa.localeCompare(x.masa);});
+    return a.length?'<div class="list">'+a.map(function(b){return card(b);}).join("")+'</div>':'<div class="empty">Tiada rekod sepadan.</div>';}
+  function viewAll(){
+    var c={};D.bookings.forEach(function(b){c[b.status]=(c[b.status]||0)+1;});
+    return '<div class="search"><input id="q" type="search" placeholder="Cari nama, telefon, no. rujukan, no. plat…" aria-label="Cari"></div>'+
+      '<div class="fchips"><button type="button" data-f="" aria-pressed="'+(!FST)+'">Semua '+D.bookings.length+'</button>'+STATUSES.map(function(s){return '<button type="button" data-f="'+s+'" aria-pressed="'+(FST===s)+'">'+s+' '+(c[s]||0)+'</button>';}).join("")+'</div>'+
+      '<div id="allList" style="margin-top:8px">'+allList()+'</div>';
+  }
+  function bars(obj,total){var ks=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];});var mx=Math.max.apply(null,ks.map(function(k){return obj[k];}).concat([1]));
+    return ks.length?ks.map(function(k){return '<div class="bar-row"><span>'+esc(k)+'</span><span class="tr"><i style="width:'+(obj[k]/mx*100)+'%"></i></span><b>'+obj[k]+'</b></div>';}).join(""):'<div class="empty">Tiada data.</div>';}
+  function viewRep(){
+    var ms={};D.bookings.forEach(function(b){ms[b.masa.slice(0,7)]=1;});ms[D.today.slice(0,7)]=1;
+    var list=Object.keys(ms).sort().reverse();if(!REPM)REPM=D.today.slice(0,7);
+    var R=D.bookings.filter(function(b){return b.masa.slice(0,7)===REPM;});
+    var st={},sv={},kt={},ar={};R.forEach(function(b){st[b.status]=(st[b.status]||0)+1;kt[b.kategori||"—"]=(kt[b.kategori||"—"]||0)+1;
+      b.servis.split(", ").forEach(function(s){if(s)sv[s]=(sv[s]||0)+1;});var k=(b.dari.split(",").pop()||"").trim()+" → "+(b.ke.split(",").pop()||"").trim();ar[k]=(ar[k]||0)+1;});
+    var won=R.filter(function(b){return ["Disahkan","Packing selesai","Dalam penghantaran","Selesai"].indexOf(b.status)>-1;});
+    var quoted=R.filter(function(b){return b.harga!==""&&b.status!=="Baru";});
+    var val=won.reduce(function(s,b){return s+(Number(b.harga)||0);},0);
+    var mo=REPM.split("-");
+    return '<div class="dayhead"><div><div class="hello">Laporan</div><div class="sub">Ikut bulan permohonan diterima</div></div><div class="mpick"><select id="mSel" aria-label="Bulan">'+list.map(function(m){var p=m.split("-");return '<option value="'+m+'"'+(m===REPM?' selected':'')+'>'+BULAN[+p[1]-1]+' '+p[0]+'</option>';}).join("")+'</select><button type="button" class="btn sm" id="csvBtn">Muat turun CSV</button></div></div>'+
+      '<div class="stats"><div class="stat"><b>'+R.length+'</b><span>Permohonan diterima</span></div><div class="stat"><b>'+quoted.length+'</b><span>Sebut harga diberi</span></div>'+
+      '<div class="stat"><b>'+won.length+'</b><span>Disahkan ('+(R.length?Math.round(won.length/R.length*100):0)+'%)</span></div><div class="stat"><b>'+rm(val)+'</b><span>Nilai disahkan</span></div></div>'+
+      '<div class="rgrid" style="margin-top:12px"><div class="rcard"><h3>Status</h3>'+bars(st)+'</div><div class="rcard"><h3>Servis</h3>'+bars(sv)+'</div>'+
+      '<div class="rcard"><h3>Kategori pelanggan</h3>'+bars(kt)+'</div><div class="rcard"><h3>Laluan (negeri)</h3>'+bars(ar)+'</div></div>';
+  }
+  function csv(){
+    var cols=[["ref","No. Rujukan"],["masa","Masa Terima"],["status","Status"],["nama","Nama"],["tel","No. Tel"],["email","Email"],["kategori","Kategori"],["servis","Servis"],["dari","Lokasi Ambil"],["ke","Destinasi"],["date","Tarikh Packing"],["rumah","Jenis Premis"],["anggaran","Anggaran Barang"],["model","Kenderaan"],["plat","No. Plat"],["cc","Enjin"],["catatan","Catatan"],["harga","Sebut Harga (RM)"],["kapal","Tarikh Kapal"],["nota","Nota Dalaman"]];
+    var q=function(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+    var out=[cols.map(function(c){return c[1];}).join(",")].concat(D.bookings.slice().sort(function(a,b){return a.masa.localeCompare(b.masa);}).map(function(b){return cols.map(function(c){return q(b[c[0]]);}).join(",");}));
+    var blob=new Blob(["﻿"+out.join("\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="setia-teguh-permohonan-"+D.today+".csv";document.body.appendChild(a);a.click();a.remove();
+    toast("CSV dimuat turun.");
+  }
+
+  /* ---------- mesej WhatsApp ---------- */
+  function svcText(b){return b.servis+(b.model?" ("+b.model+(b.plat?", "+b.plat:"")+")":"");}
+  var TPL=[
+    {k:"terima",t:"Terima kasih & sahkan butiran",s:"Status → Dihubungi",need:null,to:"Dihubungi",from:["Baru"],
+     m:function(b){return "Assalamualaikum / Salam sejahtera "+first(b.nama)+",\n\nTerima kasih kerana memohon sebut harga dengan Setia Teguh Services 🙏\n\nNo. Rujukan: "+b.ref+"\nServis: "+svcText(b)+"\nLaluan: "+b.dari+" → "+b.ke+"\nTarikh packing pilihan: "+dLong(b.date)+"\n\nKami akan semak dan hubungi anda untuk sebut harga. Kalau ada gambar barang, boleh hantar di sini ya.";}},
+    {k:"harga",t:"Hantar sebut harga",s:"Perlu isi harga · Status → Sebut harga dihantar",need:"harga",to:"Sebut harga dihantar",from:["Baru","Dihubungi"],
+     m:function(b){return "Salam "+first(b.nama)+",\n\nBerikut sebut harga untuk permohonan "+b.ref+":\n\nServis: "+svcText(b)+"\nLaluan: "+b.dari+" → "+b.ke+"\nTarikh packing: "+dLong(b.date)+"\n\n*Jumlah: "+rm(b.harga)+"*\n\nHarga ikut harga shipping semasa. Tarikh kapal akan dimaklumkan selepas pengesahan.\n\nBalas *SETUJU* untuk sahkan tempahan. Terima kasih!";}},
+    {k:"sahkan",t:"Sahkan tarikh packing",s:"Status → Disahkan",need:null,to:"Disahkan",from:["Baru","Dihubungi","Sebut harga dihantar"],
+     m:function(b){return "Salam "+first(b.nama)+",\n\nTempahan anda dengan Setia Teguh Services telah *DISAHKAN* ✅\n\nNo. Rujukan: "+b.ref+"\nTarikh packing: "+dLong(b.date)+"\nLokasi: "+b.dari+"\nDestinasi: "+b.ke+(b.harga!==""?"\nJumlah: "+rm(b.harga):"")+"\n\nPasukan kami akan hubungi anda sehari sebelum packing. Terima kasih!";}},
+    {k:"esok",t:"Peringatan packing esok",s:"Untuk job esok",need:null,to:null,from:null,
+     m:function(b){return "Salam "+first(b.nama)+",\n\nPeringatan mesra: pasukan Setia Teguh akan datang untuk packing pada *"+dLong(b.date)+"* di "+b.dari+".\n\nNo. Rujukan: "+b.ref+"\n\nMohon pastikan ada orang di lokasi. Balas *YA* untuk sahkan. Terima kasih!";}},
+    {k:"kapal",t:"Maklum tarikh kapal",s:"Perlu isi tarikh kapal · Status → Dalam penghantaran",need:"kapal",to:"Dalam penghantaran",from:["Disahkan","Packing selesai"],
+     m:function(b){return "Salam "+first(b.nama)+",\n\nBarang anda ("+b.ref+") dijadualkan naik kapal pada *"+dLong(b.kapal)+"* 🚢\n\nDestinasi: "+b.ke+"\n\nKami akan maklumkan bila barang tiba untuk penghantaran ke pintu. Terima kasih!";}},
+    {k:"selesai",t:"Terima kasih — selesai",s:"Status → Selesai",need:null,to:"Selesai",from:["Dalam penghantaran","Packing selesai"],
+     m:function(b){return "Salam "+first(b.nama)+",\n\nPenghantaran "+b.ref+" telah selesai. Terima kasih kerana memilih Setia Teguh Services 🙏\n\nKalau ada saudara atau rakan yang nak pindah, boleh kongsikan nombor kami: "+WA_BIZ+".";}}
+  ];
+
+  /* ---------- drawer ---------- */
+  function openDrawer(row){
+    var b=D.bookings.filter(function(x){return x.row===row;})[0];if(!b)return;SEL=b;
+    var kv=[["Diterima",b.masa],["Telefon",b.tel],["Email",b.email],["Kategori",b.kategori],["Servis",b.servis],["Lokasi ambil",b.dari],["Destinasi",b.ke],["Tarikh packing",dLong(b.date)],
+      ["Jenis premis",b.rumah],["Anggaran",b.anggaran],["Kenderaan",b.model?(b.model+(b.plat?" · "+b.plat:"")+(b.cc?" · "+b.cc:"")):""],["Catatan",b.catatan],["Log WhatsApp",b.wa]];
+    var h='<div class="grab"></div><div class="dh"><div><div class="ref mono" style="color:var(--mute);font-size:13px">'+esc(b.ref)+'</div><h2>'+esc(first(b.nama))+'</h2></div><span class="pill '+stCls(b.status)+'">'+esc(b.status)+'</span></div>'+
+      '<div style="display:flex;gap:8px;margin-top:14px"><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+waNum(b.tel)+'"><svg width="18" height="18"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn sm" href="tel:'+esc(b.tel)+'"><svg width="18" height="18"><use href="#i-phone"/></svg>Call</a><button type="button" class="btn ghost sm" id="dClose" style="margin-left:auto">Tutup</button></div>'+
+      (/⚠/.test(b.nota)?'<div class="job" style="cursor:default;margin-top:12px;background:#3A2A08;color:var(--amber);font-weight:600">'+esc(b.nota.split("\n")[0])+'</div>':'')+
+      '<dl class="kv">'+kv.filter(function(x){return x[1];}).map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join("")+'</dl>'+
+      '<h4>Kemas kini</h4><form class="edit" id="edForm"><div><label for="eSt">Status</label><select id="eSt">'+STATUSES.map(function(s){return '<option'+(s===b.status?' selected':'')+'>'+s+'</option>';}).join("")+'</select></div>'+
+      '<div class="two"><div><label for="eHarga">Sebut harga (RM)</label><input id="eHarga" type="number" inputmode="decimal" min="0" step="1" value="'+esc(b.harga)+'" placeholder="cth: 2500"></div>'+
+      '<div><label for="eDate">Tarikh packing</label><input id="eDate" type="date" value="'+esc(b.date)+'"></div></div>'+
+      '<div><label for="eKapal">Tarikh kapal</label><input id="eKapal" type="date" value="'+esc(b.kapal)+'"></div>'+
+      '<div><label for="eNota">Nota dalaman</label><textarea id="eNota" placeholder="Tak dilihat customer">'+esc(b.nota)+'</textarea></div>'+
+      '<button class="btn go" type="submit" id="eSave">Simpan</button></form>'+
+      '<h4>Hantar mesej WhatsApp</h4><div class="tpl" id="tpl">'+TPL.map(function(t){var dis=t.need&&(b[t.need]===""||b[t.need]==null);var sent=b.wa.indexOf(t.t)>-1;
+        return '<a href="#" class="'+(dis?'dis':'')+'" data-k="'+t.k+'"><span>'+t.t+'<small>'+t.s+'</small></span>'+(sent?'<span class="ok">✓ dihantar</span>':'<svg width="18" height="18"><use href="#i-wa"/></svg>')+'</a>';}).join("")+'</div>';
+    var dr=$("drawer");dr.innerHTML=h;dr.classList.add("on");$("ov").classList.add("on");dr.scrollTop=0;
+    $("dClose").addEventListener("click",closeDrawer);
+    $("edForm").addEventListener("submit",function(e){e.preventDefault();
+      var f={status:$("eSt").value,harga:$("eHarga").value===""?"":Number($("eHarga").value),date:$("eDate").value||b.date,kapal:$("eKapal").value,nota:$("eNota").value};
+      if(f.date!==b.date&&/⚠/.test(f.nota))f.nota=f.nota.replace(/⚠[^\n]*\n?/,"").trim();
+      save(b,f,"Disimpan.");});
+  }
+  function closeDrawer(){$("drawer").classList.remove("on");$("ov").classList.remove("on");SEL=null;}
+  $("ov").addEventListener("click",closeDrawer);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
+  function save(b,f,msg){
+    var btn=$("eSave");if(btn)btn.disabled=true;
+    return api({op:"update",row:b.row,ref:b.ref,fields:f}).then(function(){Object.keys(f).forEach(function(k){if(k==="wa")b.wa=(b.wa?b.wa+" | ":"")+f.wa;else b[k]=f[k];});
+      toast(msg);render();if(SEL===b)openDrawer(b.row);}).catch(function(e){toast((e&&e.msg)||e,true);if(btn)btn.disabled=false;});
+  }
+  $("drawer").addEventListener("click",function(e){var a=e.target.closest("#tpl a");if(!a||!SEL)return;var t=TPL.filter(function(x){return x.k===a.getAttribute("data-k");})[0],b=SEL;
+    e.preventDefault();window.open("https://wa.me/"+waNum(b.tel)+"?text="+encodeURIComponent(t.m(b)),"_blank","noopener");
+    var f={wa:t.t};if(t.to&&t.from&&t.from.indexOf(b.status)>-1)f.status=t.to;
+    save(b,f,f.status?"Status → "+f.status:"Mesej dibuka di WhatsApp.");});
+
+  /* ---------- events ---------- */
+  document.querySelector("nav.tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;VIEW=b.getAttribute("data-v");render();scrollTo(0,0);});
+  $("view").addEventListener("click",function(e){
+    var j=e.target.closest(".job[data-row]");if(j){openDrawer(+j.getAttribute("data-row"));return;}
+    var d=e.target.closest(".dcell");if(d){DSEL=d.getAttribute("data-d");render();return;}
+    var f=e.target.closest(".fchips button");if(f){FST=f.getAttribute("data-f");render();return;}
+    var t=e.target.closest("#toggleDay");if(t){var op=t.getAttribute("data-op");if(op==="close"&&!confirm("Tutup "+dLong(DSEL)+"? Customer tak boleh pilih tarikh ni."))return;
+      t.disabled=true;api({op:op,date:DSEL}).then(function(){if(op==="close")D.closed.push({date:DSEL,sebab:"Ditutup oleh admin"});else D.closed=D.closed.filter(function(c){return c.date!==DSEL;});toast(op==="close"?"Tarikh ditutup.":"Tarikh dibuka semula.");render();}).catch(function(e){toast((e&&e.msg)||e,true);t.disabled=false;});}
+  });
+  var py=null;document.addEventListener("touchstart",function(e){py=scrollY===0&&!$("drawer").classList.contains("on")?e.touches[0].clientY:null;},{passive:true});
+  document.addEventListener("touchend",function(e){if(py!=null&&e.changedTouches[0].clientY-py>90&&D)loadData();py=null;},{passive:true});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&D&&!DEMO)loadData();});
+
+  /* auto-login */
+  var saved=load("sts_pin");if(saved){$("pin").value=saved;$("loginForm").dispatchEvent(new Event("submit"));}
+  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setia Teguh Services (SETIALOG) — Pindah Barang, Motosikal &amp; Kereta Sabah ⇄ Seluruh Malaysia</title>
+<meta name="description" content="Setia Teguh Services, Kota Kinabalu: packing barang peribadi, pindah rumah & pejabat, hantar motosikal dan kereta dalam kontena ikut jadual kapal — Sabah, Sarawak & Semenanjung. Mohon sebut harga online.">
+<meta name="theme-color" content="#0E3D26">
+<link rel="canonical" href="https://setiapack.my/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Setia Teguh Services — Pindah Barang Sabah ⇄ Seluruh Malaysia">
+<meta property="og:description" content="Packing, pindah rumah, hantar motosikal & kereta dalam kontena. Mohon sebut harga online.">
+<meta property="og:image" content="https://setiapack.my/img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MovingCompany","name":"Setia Teguh Services (SETIALOG)","url":"https://setiapack.my/","logo":"https://setiapack.my/img/logo.png","image":"https://setiapack.my/img/hero.webp","telephone":"+60146795035","email":"setialog2020@gmail.com",
+"address":{"@type":"PostalAddress","streetAddress":"Lot 8-1, Tingkat 8, Suria Sabah Shopping Mall, Jalan Tun Fuad Stephens","addressLocality":"Kota Kinabalu","postalCode":"88000","addressRegion":"Sabah","addressCountry":"MY"},
+"areaServed":["Sabah","Sarawak","Semenanjung Malaysia"],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"16:30"}]}
+</script>
+<style>
+:root{
+  --ink:#121412; --ink2:#2A2E2B; --mute:#5E655F; --line:#D9D6CC; --paper:#F4F2EC; --card:#FFFFFF;
+  --green:#0E3D26; --green2:#145A37; --leaf:#3BB54A; --leaf-ink:#1F7A2D; --rust:#D9562B; --sand:#E9E4D6;
+  --r:14px; --sh:0 1px 0 rgba(18,20,18,.04),0 8px 24px -12px rgba(18,20,18,.18);
+  --fh:"Archivo",system-ui,sans-serif; --fb:"Public Sans",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fh);font-stretch:72%;font-weight:850;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,6.4vw,52px);text-transform:uppercase}
+h3{font-size:22px;font-stretch:85%;font-weight:800}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font:700 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-ink);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+.lede{color:var(--mute);font-size:17px;max-width:58ch;margin-top:12px}
+section{padding:72px 0}
+.sec-head{margin-bottom:32px}
+.sec-head h2{margin-top:10px}
+svg.i{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;
+  font:700 15.5px/1 var(--fb);text-decoration:none;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-go{background:var(--leaf);color:#06210F;box-shadow:0 6px 18px -8px rgba(59,181,74,.8)}
+.btn-go:hover{background:#45C455}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn-wa{background:#1FAF54;color:#fff}
+.btn-sm{min-height:42px;padding:0 16px;font-size:14px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(244,242,236,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand b{font:800 15px/1.05 var(--fh);font-stretch:80%;text-transform:uppercase;letter-spacing:.02em}
+.brand small{display:block;font:600 10.5px/1.2 var(--fm);color:var(--mute);letter-spacing:.06em}
+.nav{display:none;gap:22px;margin-left:auto;font-weight:600;font-size:14.5px}
+.nav a{text-decoration:none;opacity:.8}.nav a:hover{opacity:1}
+.top .btn{margin-left:auto;white-space:nowrap}
+@media(max-width:420px){.brand small{display:none}.brand b{font-size:14px}.top .btn .long{display:none}}
+@media(min-width:900px){.nav{display:flex}.top .btn{margin-left:8px}}
+
+/* hero */
+.hero{position:relative;background:var(--green);color:#fff;overflow:hidden;padding:0}
+.hero-img{position:absolute;inset:0;background:url(img/hero.webp) center/cover no-repeat;opacity:.38;filter:grayscale(.35) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,61,38,.35) 0%,rgba(14,61,38,.92) 62%,var(--green) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:56px 0 40px}
+.tagline{font:700 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:#B9F0C1;display:flex;gap:10px;flex-wrap:wrap}
+.tagline span{border:1px solid rgba(185,240,193,.4);border-radius:999px;padding:7px 11px}
+.hero h1{font-size:clamp(44px,11vw,84px);text-transform:uppercase;margin-top:22px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.hero .lede{color:#DCE9DF;font-size:18px;margin-top:18px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-cta .btn-line{color:#fff}
+.route{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:10px;margin-top:44px;font:700 13px/1.2 var(--fm);text-transform:uppercase;letter-spacing:.08em}
+.route .pin{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.route .pin i{width:14px;height:14px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 5px rgba(59,181,74,.25)}
+.route .pin.hq i{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+.route .leg{height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 8px,transparent 8px 14px);position:relative;top:-10px}
+.route .leg::after{content:"⛴";position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden;margin-top:40px}
+.facts div{background:rgba(9,40,25,.86);padding:16px}
+.facts b{display:block;font:850 26px/1 var(--fh);font-stretch:72%}
+.facts span{font-size:13px;color:#B8CDBF}
+@media(min-width:760px){.facts{grid-template-columns:repeat(4,1fr)}.hero .wrap{padding:96px 0 56px}}
+
+/* price strip */
+.price{background:var(--ink);color:#fff;padding:0}
+.price .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:22px 0}
+.price .tag{display:flex;align-items:center;gap:14px}
+.price .tag img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.price small{display:block;font:700 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#9FB0A4}
+.price strong{font:850 30px/1.05 var(--fh);font-stretch:72%;text-transform:uppercase}
+.price strong em{font-style:normal;color:var(--leaf)}
+.price p{color:#B5BDB7;font-size:14px;max-width:44ch}
+
+/* services */
+.svc{display:grid;gap:16px}
+@media(min-width:700px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.svc{grid-template-columns:repeat(3,1fr)}}
+.svc article{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.svc figure{margin:0;aspect-ratio:16/10;overflow:hidden;position:relative}
+.svc figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.svc article:hover figure img{transform:scale(1.04)}
+.svc figure span{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font:700 11px/1 var(--fm);letter-spacing:.1em;padding:7px 9px;border-radius:6px}
+.svc .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc .bd p{color:var(--mute);font-size:15px}
+.svc .bd a{margin-top:auto;padding-top:8px;font-weight:700;font-size:14.5px;color:var(--leaf-ink);text-decoration:none}
+
+/* steps */
+.steps-sec{background:var(--sand)}
+.steps{display:grid;gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:850 40px/1 var(--fh);font-stretch:62%;color:var(--green)}
+.steps h3{font-size:20px}
+.steps p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,1fr);border-top:0}.steps li{grid-template-columns:1fr;border-bottom:0;border-top:2px solid var(--ink);padding:18px 16px 0 0}}
+ol.steps{padding:0;margin:0}
+
+/* trust */
+.trust{background:var(--green);color:#fff}
+.trust .eyebrow{color:#B9F0C1}
+.agencies{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px;border-top:1px solid rgba(255,255,255,.2)}
+.agencies li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font:700 17px/1.25 var(--fh);font-stretch:88%;text-transform:uppercase}
+.agencies li span{font:600 12px var(--fm);color:#8FCB9A;min-width:24px}
+@media(min-width:760px){.agencies{grid-template-columns:repeat(2,1fr);column-gap:40px}}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.creds span{font:600 12.5px/1 var(--fm);border:1px solid rgba(255,255,255,.3);padding:9px 12px;border-radius:8px;color:#DCE9DF}
+ul.agencies{padding:0;margin:0}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gal button{padding:0;border:0;background:#ddd;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.05)}
+@media(min-width:700px){.gal{grid-template-columns:repeat(4,1fr);gap:10px}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,12,10,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;border-radius:10px}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+
+/* form */
+.quote{background:var(--paper)}
+.qgrid{display:grid;gap:24px}.qgrid>*{min-width:0}
+@media(min-width:980px){.qgrid{grid-template-columns:1fr 360px;align-items:start}}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:22px}
+@media(min-width:600px){.card{padding:30px}}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend{font:850 13px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:10px;width:100%}
+legend::after{content:"";flex:1;height:1px;background:var(--line)}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+.f label small,.f .lab small{font-weight:500;color:var(--mute)}
+.row2{display:grid;gap:0 14px}
+@media(min-width:600px){.row2{grid-template-columns:1fr 1fr}}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:#FCFBF8;padding:12px 14px;font:500 16px/1.3 var(--fb);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(59,181,74,.22);background:#fff}
+.err[hidden]{display:none!important}
+.err{display:block;color:#B4321A;font-size:13px;font-weight:600;margin-top:6px}
+.f.bad input,.f.bad select,.f.bad .chips{border-color:#D9562B}
+.f.bad .chips{border-radius:12px;box-shadow:0 0 0 2px #F4C7B7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:#FCFBF8;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
+.cond{display:none}.cond.on{display:block}
+.route-in{display:grid;gap:0 14px;align-items:end}
+@media(min-width:600px){.route-in{grid-template-columns:1fr 36px 1fr}}
+.route-in .arr{display:none;height:50px;align-items:center;justify-content:center;font:700 20px var(--fm);color:var(--mute);margin-bottom:16px}
+@media(min-width:600px){.route-in .arr{display:flex}}
+
+/* calendar */
+.cal{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#FCFBF8}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font:800 18px/1 var(--fh);font-stretch:80%;text-transform:uppercase}
+.cal-h b span{color:var(--mute);font-weight:600}
+.cal-h button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{text-align:center;font:700 11px/2 var(--fm);color:var(--mute);text-transform:uppercase}
+.cday{position:relative;aspect-ratio:1;min-width:0;padding:0;border-radius:10px;border:0;background:#fff;font:700 15px var(--fb);cursor:pointer;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cday:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--green)}
+.cday:disabled{background:transparent;box-shadow:none;color:#B9B6AD;cursor:default}
+.cday.full{color:#B4321A;text-decoration:line-through}
+.cday.one::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#E0A21B}
+.cday.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.cday[aria-pressed=true]{background:var(--green);color:#fff;box-shadow:none}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.cal-pick{margin-top:10px;font-size:14px}
+.ship-note{display:flex;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:#EAF6EC;color:#1D5A2B;font-size:14px}
+.privasi{font-size:13px;color:var(--mute);margin-top:12px}
+.hp{position:absolute;left:-9999px}
+
+/* ticket (side) */
+.ticket{position:sticky;top:84px;background:var(--ink);color:#fff;border-radius:18px;padding:22px;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:-12px;right:-12px;top:150px;height:24px;background:radial-gradient(circle at 12px 12px,var(--paper) 11px,transparent 12px) 0 0/calc(100% - 0px) 24px no-repeat,radial-gradient(circle at calc(100% - 12px) 12px,var(--paper) 11px,transparent 12px)}
+.ticket .t-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ticket .t-top img{height:42px}
+.ticket .lbl{font:700 10.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#8E978F}
+.ticket .ref{font:700 22px/1.2 var(--fm);margin-top:8px;color:var(--leaf)}
+.ticket .meter{display:flex;gap:4px;margin-top:14px}
+.ticket .meter i{flex:1;height:5px;border-radius:3px;background:#333832}
+.ticket .meter i.on{background:var(--leaf)}
+.ticket .prog{font:600 12px var(--fm);color:#8E978F;margin-top:8px}
+.ticket dl{margin:42px 0 0;display:grid;gap:12px}
+.ticket dt{font:700 10.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#8E978F}
+.ticket dd{margin:4px 0 0;font-weight:600;font-size:15px;min-height:1.3em;word-break:break-word}
+.ticket dd.ph{color:#555B56}
+.submit-bar{display:grid;gap:10px;margin-top:6px}
+.submit-bar .btn{width:100%}
+.done{display:none;margin-top:14px;padding:16px;border-radius:14px;background:#EAF6EC;color:#173F22}
+.done.on{display:block}
+.done b{font-family:var(--fm)}
+.done .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+pre.msg{white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:12px;font:13px/1.45 var(--fm);margin:10px 0 0}
+@media(max-width:979px){.ticket{position:relative;top:0;order:-1;padding:16px 18px}.ticket dl{display:none}.ticket::before{display:none}}
+
+/* about + contact */
+.about{display:grid;gap:28px}
+@media(min-width:900px){.about{grid-template-columns:1.1fr .9fr;align-items:center}}
+.about img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.about p+p{margin-top:12px}
+.about .lede{max-width:none}
+.contact{display:grid;gap:16px}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr}}
+.hours{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--green);font-weight:800}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;background:#EEE;margin-top:6px}
+.status i{width:9px;height:9px;border-radius:50%;background:#999}
+.status.open{background:#E3F4E6;color:#1D5A2B}.status.open i{background:var(--leaf)}
+.status.closed{background:#F6E7E1;color:#8A3216}.status.closed i{background:var(--rust)}
+.lines{display:grid;gap:10px;margin-top:16px}
+.lines a,.lines div{display:flex;gap:12px;align-items:flex-start;text-decoration:none;font-size:15px}
+.lines svg{margin-top:2px;color:var(--green)}
+.map{border:0;width:100%;height:280px;border-radius:12px;margin-top:16px;background:#ddd}
+.mapbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* faq */
+.faq details{background:var(--card);border-radius:12px;box-shadow:var(--sh);margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 18px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:600 24px var(--fm);color:var(--green)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 18px;color:var(--mute)}
+
+footer{background:var(--ink);color:#B5BDB7;padding:44px 0 110px;font-size:14px}
+footer .wrap{display:grid;gap:22px}
+footer img{height:54px;width:auto}
+footer b{color:#fff}
+footer .legal{font:500 12.5px/1.6 var(--fm);color:#7D867F}
+@media(min-width:900px){footer{padding-bottom:44px}footer .wrap{grid-template-columns:auto 1fr auto;align-items:center}}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;background:#1FAF54;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fab svg{width:30px;height:30px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.5 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2.5 5h-13zM6 15V9h12v6M12 9V4M9 6h6"/></g></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Setia Teguh Services — laman utama">
+      <img src="img/logo.png" alt="" width="55" height="40">
+      <span><b>Setia Teguh<br>Services</b><small>SETIALOG · SEJAK 2021</small></span>
+    </a>
+    <nav class="nav" aria-label="Utama">
+      <a href="#servis">Servis</a><a href="#cara">Cara Kerja</a><a href="#galeri">Galeri</a><a href="#lokasi">Hubungi</a><a href="#soalan">Soalan Lazim</a>
+    </nav>
+    <a class="btn btn-go btn-sm" href="#mohon"><span><span class="long">Mohon </span>Sebut Harga</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-img" role="img" aria-label="Lori dan treler Setia Teguh di pelabuhan"></div>
+  <div class="wrap">
+    <div class="tagline"><span>Berdaftar MOF</span><span>Pintu ke pintu</span><span>Ikut jadual kapal</span></div>
+    <h1>Pindah barang, motor &amp; kereta. <em>Sabah ⇄ seluruh Malaysia.</em></h1>
+    <p class="lede">Dari packing barang peribadi sampai hantar kenderaan dalam kontena, kami urus semuanya. Pasukan kami terlatih dan kami dah biasa urus perpindahan kakitangan kerajaan, badan berkanun dan pelanggan persendirian.</p>
+    <div class="hero-cta">
+      <a class="btn btn-go" href="#mohon">Mohon Sebut Harga</a>
+      <a class="btn btn-line" id="heroWa" href="https://wa.me/60146795035" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Kami</a>
+    </div>
+    <div class="route" aria-label="Laluan: Semenanjung, Sabah, Sarawak">
+      <div class="pin"><i></i>Semenanjung</div><div class="leg"></div>
+      <div class="pin hq"><i></i>Sabah<br><small style="opacity:.7">HQ · KK</small></div><div class="leg"></div>
+      <div class="pin"><i></i>Sarawak</div>
+    </div>
+    <div class="facts">
+      <div><b>2021</b><span>Mula beroperasi</span></div>
+      <div><b>11+</b><span>Agensi kerajaan dah guna servis kami</span></div>
+      <div><b>3</b><span>Wilayah: Sabah, Sarawak, Semenanjung</span></div>
+      <div><b>Darat · Laut · Udara</b><span>Pengangkutan</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="price" aria-label="Harga motosikal">
+  <div class="wrap">
+    <div class="tag">
+      <img src="img/svc-motor.webp" alt="Motosikal dibalut untuk penghantaran" width="64" height="64" loading="lazy">
+      <div><small>Motosikal bawah 150cc · Port Sepanggar ⇄ Port Klang</small><strong>Harga bermula <em>RM800</em></strong></div>
+    </div>
+    <p>Servis lain ikut sebut harga, bergantung pada jumlah barang, lokasi dan harga shipping semasa.</p>
+  </div>
+</section>
+
+<section id="servis">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Servis kami</span><h2>Apa yang kami urus</h2>
+      <p class="lede">Pilih satu atau lebih servis dalam borang, nanti kami sediakan satu sebut harga lengkap untuk semua sekali.</p></div>
+    <div class="svc">
+      <article class="reveal"><figure><img src="img/svc-rumah.webp" alt="Pasukan Setia Teguh packing barang rumah" loading="lazy"><span>01</span></figure>
+        <div class="bd"><h3>Pindah rumah &amp; barang peribadi</h3><p>Packing, angkut dan hantar barang rumah ke Sabah, Sarawak atau Semenanjung. Sesuai untuk kakitangan kerajaan yang bertukar tempat kerja.</p><a href="#mohon" data-svc="Barang rumah">Mohon sebut harga →</a></div></article>
+      <article class="reveal"><figure><img src="img/svc-packing.webp" alt="Kotak dan barang yang dibungkus" loading="lazy"><span>02</span></figure>
+        <div class="bd"><h3>Tenaga kerja &amp; alatan packing</h3><p>Kakitangan terlatih bawa kotak dan bahan pembungkusan sendiri. Barang dibalut kemas dan dilabel sebelum diangkut.</p><a href="#mohon" data-svc="Barang rumah">Mohon sebut harga →</a></div></article>
+      <article class="reveal"><figure><img src="img/svc-motor.webp" alt="Motosikal dibalut plastik" loading="lazy"><span>03</span></figure>
+        <div class="bd"><h3>Hantar motosikal</h3><p>Motosikal diperiksa, dibalut dan diikat kemas dalam kontena. Motosikal bawah 150cc dari Port Sepanggar ke Port Klang (atau sebaliknya) bermula RM800.</p><a href="#mohon" data-svc="Motosikal">Mohon sebut harga →</a></div></article>
+      <article class="reveal"><figure><img src="img/svc-kereta.webp" alt="Kereta di dalam kontena" loading="lazy"><span>04</span></figure>
+        <div class="bd"><h3>Hantar kereta dalam kontena</h3><p>Kami periksa unit dan rekod keadaan kereta sebelum ia dimuatkan ke dalam kontena dan dihantar ikut jadual kapal.</p><a href="#mohon" data-svc="Kereta">Mohon sebut harga →</a></div></article>
+      <article class="reveal"><figure><img src="img/svc-lori.webp" alt="Lori Setia Teguh memunggah barang" loading="lazy"><span>05</span></figure>
+        <div class="bd"><h3>Sewa lori &amp; kontena</h3><p>Lori dan kontena pintu ke pintu untuk seluruh Malaysia. Boleh untuk pindah pejabat, kilang atau barang pukal.</p><a href="#mohon" data-svc="Sewa lori">Mohon sebut harga →</a></div></article>
+      <article class="reveal"><figure><img src="img/svc-kontena.webp" alt="Kontena di kawasan pelabuhan" loading="lazy"><span>06</span></figure>
+        <div class="bd"><h3>Pelabuhan &amp; stor gudang</h3><p>Kami uruskan proses di pelabuhan dan sediakan stor atau gudang kalau barang perlu disimpan sementara.</p><a href="#mohon" data-svc="Stor / gudang">Mohon sebut harga →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" id="cara">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Cara kerja</span><h2>5 langkah, tiada pening kepala</h2></div>
+    <ol class="steps">
+      <li class="reveal"><div><h3>Isi borang</h3><p>Pilih servis, lokasi ambil, destinasi dan tarikh packing yang anda mahu.</p></div></li>
+      <li class="reveal"><div><h3>Terima sebut harga</h3><p>Kami hubungi anda melalui WhatsApp atau telefon untuk sahkan butiran dan beri harga.</p></div></li>
+      <li class="reveal"><div><h3>Packing</h3><p>Pasukan kami datang ke rumah anda pada tarikh yang disahkan untuk packing dan angkut barang.</p></div></li>
+      <li class="reveal"><div><h3>Penghantaran</h3><p>Barang dihantar ikut jadual kapal. Tarikh kapal kami maklumkan kemudian.</p></div></li>
+      <li class="reveal"><div><h3>Terima di destinasi</h3><p>Barang dihantar terus ke pintu rumah atau pejabat baru anda.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Dipercayai</span><h2>Antara agensi yang pernah guna servis kami</h2></div>
+    <ul class="agencies reveal">
+      <li><span>01</span>Tentera Laut Diraja Malaysia</li>
+      <li><span>02</span>Jabatan Penerangan Sabah (JAPEN)</li>
+      <li><span>03</span>Jabatan Imigresen Sabah</li>
+      <li><span>04</span>Jabatan Kastam Diraja Malaysia</li>
+      <li><span>05</span>Maktab Perguruan</li>
+      <li><span>06</span>Kementerian Pendidikan</li>
+      <li><span>07</span>PERKESO</li>
+      <li><span>08</span>JKN Hospital Negeri</li>
+      <li><span>09</span>Lembaga Pertubuhan Peladang</li>
+      <li><span>10</span>APMM Maritim Malaysia</li>
+      <li><span>11</span>MRSM Sabah</li>
+    </ul>
+    <div class="creds reveal"><span>SSM 0000169890-T</span><span>MOF 357-2000039929</span><span>Lesen DBKK</span></div>
+  </div>
+</section>
+
+<section id="galeri">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Galeri</span><h2>Kerja sebenar kami</h2></div>
+    <div class="gal reveal" id="gal">
+      <button type="button"><img src="img/g01.webp" alt="Barang dibungkus di rumah pelanggan" loading="lazy"></button>
+      <button type="button"><img src="img/g03.webp" alt="Barang disusun dalam lori" loading="lazy"></button>
+      <button type="button"><img src="img/g08.webp" alt="Kontena penuh dengan kotak" loading="lazy"></button>
+      <button type="button"><img src="img/g10.webp" alt="Kereta dimuatkan ke kontena" loading="lazy"></button>
+      <button type="button"><img src="img/g05.webp" alt="Motosikal dibalut plastik" loading="lazy"></button>
+      <button type="button"><img src="img/g06.webp" alt="Pemeriksaan unit kereta" loading="lazy"></button>
+      <button type="button"><img src="img/g11.webp" alt="Motosikal diikat dalam kontena" loading="lazy"></button>
+      <button type="button"><img src="img/team.webp" alt="Pasukan Setia Teguh bersama lori" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="mohon">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Mohon sebut harga</span><h2>Dapatkan harga dalam satu borang</h2>
+      <p class="lede">Isi borang ni dalam 2 minit. Bila anda tekan hantar, WhatsApp akan terbuka dengan mesej yang dah siap ditaip, lengkap dengan no. rujukan.</p></div>
+
+    <div class="qgrid">
+      <form class="card" id="qForm" novalidate>
+        <fieldset>
+          <legend>1 · Maklumat anda</legend>
+          <div class="f" id="f-nama"><label for="nama">Nama penuh</label><input id="nama" type="text" autocomplete="name" placeholder="cth: Ahmad bin Ali"><span class="err" hidden>Sila isi nama anda.</span></div>
+          <div class="row2">
+            <div class="f" id="f-tel"><label for="tel">No. telefon (WhatsApp)</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth: 012-345 6789"><span class="err" hidden>Sila isi no. telefon yang betul.</span></div>
+            <div class="f" id="f-email"><label for="email">Email <small>(pilihan)</small></label><input id="email" type="email" autocomplete="email" placeholder="nama@email.com"><span class="err" hidden>Format email tak betul.</span></div>
+          </div>
+          <div class="f" id="f-status"><span class="lab" id="lab-status">Status</span>
+            <div class="chips" role="radiogroup" aria-labelledby="lab-status">
+              <label class="chip"><input type="radio" name="status" value="Kakitangan kerajaan"><span>Kakitangan kerajaan</span></label>
+              <label class="chip"><input type="radio" name="status" value="Swasta"><span>Swasta / syarikat</span></label>
+              <label class="chip"><input type="radio" name="status" value="Persendirian"><span>Persendirian</span></label>
+            </div><span class="err" hidden>Sila pilih status.</span></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 · Servis</legend>
+          <div class="f" id="f-servis"><span class="lab" id="lab-servis">Jenis servis <small>(boleh pilih lebih dari satu)</small></span>
+            <div class="chips" role="group" aria-labelledby="lab-servis">
+              <label class="chip"><input type="checkbox" name="servis" value="Barang rumah"><span>Barang rumah</span></label>
+              <label class="chip"><input type="checkbox" name="servis" value="Barang pejabat"><span>Barang pejabat</span></label>
+              <label class="chip"><input type="checkbox" name="servis" value="Motosikal"><span>Motosikal</span></label>
+              <label class="chip"><input type="checkbox" name="servis" value="Kereta"><span>Kereta</span></label>
+              <label class="chip"><input type="checkbox" name="servis" value="Sewa lori"><span>Sewa lori</span></label>
+              <label class="chip"><input type="checkbox" name="servis" value="Stor / gudang"><span>Stor / gudang</span></label>
+            </div><span class="err" hidden>Sila pilih sekurang-kurangnya satu servis.</span></div>
+
+          <div class="route-in">
+            <div class="f" id="f-dari"><label for="dari">Lokasi ambil</label><input id="dari" type="text" placeholder="cth: Taman Ali, Kota Kinabalu, Sabah"><span class="err" hidden>Sila isi lokasi ambil.</span></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="f" id="f-ke"><label for="ke">Destinasi</label><input id="ke" type="text" placeholder="cth: Kajang, Selangor"><span class="err" hidden>Sila isi destinasi.</span></div>
+          </div>
+
+          <div class="cond" id="c-barang">
+            <div class="row2">
+              <div class="f"><label for="rumah">Jenis rumah / premis</label>
+                <select id="rumah"><option value="">Pilih…</option><option>Bilik / studio</option><option>Apartment 1–2 bilik</option><option>Apartment 3 bilik ke atas</option><option>Teres 1 tingkat</option><option>Teres 2 tingkat</option><option>Semi-D / banglo</option><option>Pejabat</option><option>Kilang / stor</option><option>Lain-lain</option></select></div>
+              <div class="f"><label for="anggaran">Anggaran barang</label><input id="anggaran" type="text" placeholder="cth: 2 bilik tidur, sofa, peti ais, ±20 kotak"></div>
+            </div>
+          </div>
+          <div class="cond" id="c-kenderaan">
+            <div class="row2">
+              <div class="f" id="f-model"><label for="model">Model kenderaan</label><input id="model" type="text" placeholder="cth: Honda Wave 125 / Perodua Myvi 2019"><span class="err" hidden>Sila isi model kenderaan.</span></div>
+              <div class="f"><label for="plat">No. plat <small>(pilihan)</small></label><input id="plat" type="text" autocapitalize="characters" placeholder="cth: SAB 1234 A"></div>
+            </div>
+            <div class="f cond" id="c-cc"><span class="lab" id="lab-cc">Kapasiti enjin motosikal</span>
+              <div class="chips" role="radiogroup" aria-labelledby="lab-cc">
+                <label class="chip"><input type="radio" name="cc" value="Bawah 150cc"><span>Bawah 150cc</span></label>
+                <label class="chip"><input type="radio" name="cc" value="150cc ke atas"><span>150cc ke atas</span></label>
+              </div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 · Tarikh packing</legend>
+          <div class="f" id="f-tarikh"><span class="lab">Tarikh packing pilihan</span>
+            <div class="cal">
+              <div class="cal-h"><button type="button" id="calPrev" aria-label="Bulan sebelum">‹</button><b id="calMonth" aria-live="polite"></b><button type="button" id="calNext" aria-label="Bulan seterusnya">›</button></div>
+              <div class="cal-g" id="calGrid"></div>
+              <div class="cal-legend"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #aaa"></i>Kosong</span><span><i style="background:#E0A21B"></i>Tinggal 1 slot</span><span><i style="background:#B4321A"></i>Penuh</span></div>
+            </div>
+            <div class="cal-pick" id="calPick" aria-live="polite"></div>
+            <span class="err" hidden>Sila pilih tarikh packing.</span>
+            <div class="ship-note"><svg class="i" aria-hidden="true"><use href="#i-ship"/></svg><span>Packing boleh dibuat setiap hari, termasuk Sabtu dan Ahad. Kami terima maksimum 2 job packing sehari. Tarikh kapal pula kami maklumkan selepas sebut harga disahkan.</span></div>
+          </div>
+          <div class="f"><label for="catatan">Catatan tambahan <small>(pilihan)</small></label><textarea id="catatan" placeholder="cth: rumah tingkat 3 tiada lif, perlu packing barang kaca"></textarea></div>
+          <input class="hp" id="hp_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+
+        <div class="submit-bar">
+          <a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Hantar Permohonan via WhatsApp</a>
+        </div>
+        <p class="privasi">🔒 Maklumat anda digunakan hanya untuk urusan sebut harga dan penghantaran oleh Setia Teguh Services, dan tidak dikongsi dengan pihak lain.</p>
+        <div class="done" id="done" role="status">
+          <p><strong>Permohonan dihantar ✅</strong> No. rujukan anda: <b id="doneRef"></b></p>
+          <p style="margin-top:6px">Kalau WhatsApp tak terbuka, salin mesej di bawah dan hantar ke <b>014-679 5035</b>.</p>
+          <div class="acts"><button type="button" class="btn btn-dark btn-sm" id="copyBtn">Salin mesej</button><a class="btn btn-line btn-sm" id="againWa" href="#" target="_blank" rel="noopener">Buka WhatsApp semula</a><button type="button" class="btn btn-line btn-sm" id="newBtn">Permohonan baru</button></div>
+          <span id="copied" class="privasi" aria-live="polite"></span>
+          <pre class="msg" id="msgPreview" hidden></pre>
+        </div>
+      </form>
+
+      <aside class="ticket" aria-label="Ringkasan permohonan">
+        <div class="t-top">
+          <div><div class="lbl">Kad permohonan</div><div class="ref" id="refNo">STS-····-····</div></div>
+          <img src="img/logo-white.png" alt="" width="58" height="42">
+        </div>
+        <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="prog" id="prog">0/7 lengkap</div>
+        <dl>
+          <div><dt>Nama</dt><dd id="t-nama" class="ph">—</dd></div>
+          <div><dt>Servis</dt><dd id="t-servis" class="ph">—</dd></div>
+          <div><dt>Laluan</dt><dd id="t-laluan" class="ph">—</dd></div>
+          <div><dt>Tarikh packing</dt><dd id="t-tarikh" class="ph">—</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--card)">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="eyebrow">Tentang kami</span>
+      <h2 style="margin-top:10px">Dari Kota Kinabalu ke seluruh Malaysia</h2>
+      <p class="lede">Setia Teguh Services ditubuhkan pada 2021 dan beribu pejabat di Suria Sabah, Kota Kinabalu. Kami pakar dalam perpindahan barang peribadi, motosikal dan kereta antara Sabah, Sarawak dan Semenanjung.</p>
+      <p class="lede">Kami sediakan semuanya: tenaga kerja, alatan pembungkusan, lori, kontena, urusan pelabuhan dan stor gudang. Jadi anda cuma perlu berurusan dengan satu pihak, dari rumah lama sampai ke rumah baru.</p>
+    </div>
+    <img class="reveal" src="img/g04.webp" alt="Barang dimuatkan ke dalam lori" loading="lazy">
+  </div>
+</section>
+
+<section id="lokasi">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Hubungi kami</span><h2>Pejabat &amp; waktu operasi</h2></div>
+    <div class="contact">
+      <div class="card reveal">
+        <h3>Waktu operasi</h3>
+        <div class="status" id="status"><i></i><span></span></div>
+        <table class="hours"><tbody id="hoursBody"></tbody></table>
+        <div class="lines">
+          <a href="https://wa.me/60146795035" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span><b>014-679 5035</b><br><small style="color:var(--mute)">Respon pantas · WhatsApp</small></span></a>
+          <a href="tel:+6088366728"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><b>088-366 728</b><br><small style="color:var(--mute)">Pejabat</small></span></a>
+          <a href="mailto:setialog2020@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span>setialog2020@gmail.com</span></a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Ibu pejabat</h3>
+        <div class="lines"><div><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="addr">Lot 8-1, Tingkat 8, Suria Sabah Shopping Mall, Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah</span></div></div>
+        <iframe class="map" title="Peta lokasi Suria Sabah Shopping Mall" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Suria+Sabah+Shopping+Mall,+Kota+Kinabalu&amp;output=embed"></iframe>
+        <div class="mapbtns">
+          <a class="btn btn-dark btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Suria+Sabah+Shopping+Mall+Kota+Kinabalu" target="_blank" rel="noopener">Google Maps</a>
+          <a class="btn btn-line btn-sm" href="https://waze.com/ul?q=Suria%20Sabah%20Shopping%20Mall%20Kota%20Kinabalu" target="_blank" rel="noopener">Waze</a>
+          <a class="btn btn-line btn-sm" href="https://maps.apple/p/d3rKtXsLUU.PJ5" target="_blank" rel="noopener">Apple Maps</a>
+          <button type="button" class="btn btn-line btn-sm" id="copyAddr">Salin alamat</button>
+        </div>
+        <span id="addrCopied" class="privasi" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="soalan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Soalan lazim</span><h2>Soalan yang selalu ditanya</h2></div>
+    <details><summary>Berapa kos untuk pindah barang?</summary><p>Kos ikut sebut harga, sebab ia bergantung pada jumlah barang, lokasi ambil, destinasi dan harga shipping semasa. Isi borang di atas dan kami akan beri harga yang tepat. Untuk motosikal bawah 150cc, harga bermula RM800 bagi laluan Port Sepanggar ⇄ Port Klang.</p></details>
+    <details><summary>Bila barang saya akan sampai?</summary><p>Penghantaran ikut jadual kapal. Lepas sebut harga disahkan dan packing selesai, kami akan maklumkan tarikh kapal dan anggaran tarikh barang sampai.</p></details>
+    <details><summary>Perlu ke saya sediakan kotak sendiri?</summary><p>Tak perlu. Pasukan kami bawa tenaga kerja dan alatan pembungkusan sendiri. Kalau anda nak packing sendiri pun boleh, cuma tulis dalam ruang catatan.</p></details>
+    <details><summary>Boleh hantar kereta dan motosikal sekali dengan barang rumah?</summary><p>Boleh. Pilih semua servis yang anda perlukan dalam borang. Kenderaan akan diperiksa dan direkod keadaannya sebelum dimuatkan ke dalam kontena.</p></details>
+    <details><summary>Saya kakitangan kerajaan yang bertukar tempat kerja. Boleh urus?</summary><p>Boleh. Kami dah biasa urus perpindahan kakitangan pelbagai agensi kerajaan dan badan berkanun. Pilih "Kakitangan kerajaan" dalam borang dan beritahu kami apa dokumen yang anda perlukan.</p></details>
+    <details><summary>Boleh buat packing hari Sabtu atau Ahad?</summary><p>Boleh. Pejabat kami buka Isnin hingga Jumaat sahaja, tapi pasukan packing dan lori bekerja setiap hari, Isnin hingga Ahad. Pilih je tarikh yang anda mahu dalam borang.</p></details>
+    <details><summary>Kawasan mana yang anda cover?</summary><p>Sabah dan seluruh Malaysia, termasuk Sarawak dan Semenanjung. Servis kami pintu ke pintu.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-white.png" alt="SETIALOG" width="74" height="54">
+    <div><b>Setia Teguh Services (SETIALOG)</b><br>Lot 8-1, Tingkat 8, Suria Sabah Shopping Mall, Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah<br>
+      <span class="legal">SSM 0000169890-T · MOF 357-2000039929</span></div>
+    <div class="legal">© <span id="yr">2026</span> Setia Teguh Services</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/60146795035?text=Salam%20Setia%20Teguh%2C%20saya%20nak%20tanya%20pasal%20servis%20pindah%20barang." target="_blank" rel="noopener" aria-label="WhatsApp Setia Teguh"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button type="button" id="lbClose" aria-label="Tutup">×</button><img id="lbImg" alt=""></div>
+
+<script>
+(function(){
+  /* ===== Tetapan — ubah di sini ===== */
+  var WA_NUMBER = "60146795035";
+  var SHEET_URL = "";            /* URL Web app Google Apps Script. Kosong = WhatsApp sahaja */
+  var CAPACITY = 2;              /* job packing maksimum sehari */
+  var CLOSED_DAYS = [];          /* hari tak terima packing: 0=Ahad … 6=Sabtu. Kosong = semua hari */
+  var MIN_DAYS_AHEAD = 1;        /* tarikh paling awal = esok */
+  var MONTHS_AHEAD = 3;
+  var OFFICE_DAYS = [1,2,3,4,5]; /* Isnin–Jumaat */
+  var OPEN = {h:9,m:0}, CLOSE = {h:16,m:30};
+  var TZ = "Asia/Kuala_Lumpur";
+  /* =================================== */
+
+  var HARI=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"], HS=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"];
+  var BULAN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+  var $=function(id){return document.getElementById(id);};
+  function pad(n){return (n<10?"0":"")+n;}
+  function nowKL(){var p={};try{new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return {y:+p.year,mo:+p.month-1,d:+p.day,h:(+p.hour)%24,m:+p.minute};}catch(e){var n=new Date();return {y:n.getFullYear(),mo:n.getMonth(),d:n.getDate(),h:n.getHours(),m:n.getMinutes()};}}
+  var K=nowKL(), todayD=new Date(K.y,K.mo,K.d);
+  $("yr").textContent=K.y;
+
+  /* header shadow + reveal */
+  var top=$("top"); window.addEventListener("scroll",function(){top.classList.toggle("scrolled",scrollY>8);},{passive:true});
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});}
+  else document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+
+  /* hours + status */
+  (function(){
+    var today=todayD.getDay(), rows="", mins=K.h*60+K.m, o=OPEN.h*60+OPEN.m, c=CLOSE.h*60+CLOSE.m;
+    [[1,"Isnin – Jumaat","9:00 pg – 4:30 ptg",[1,2,3,4,5]],[6,"Sabtu & Ahad","Pejabat tutup · packing & lori tetap jalan",[6,0]]].forEach(function(r){
+      var isT=r[3].indexOf(today)>-1; rows+='<tr class="'+(isT?'today':'')+'"><td>'+r[1]+(isT?' · hari ini':'')+'</td><td>'+r[2]+'</td></tr>';});
+    $("hoursBody").innerHTML=rows;
+    var isOff=OFFICE_DAYS.indexOf(today)>-1, open=isOff&&mins>=o&&mins<c, txt;
+    if(open) txt="Pejabat buka · tutup 4:30 petang";
+    else{var next; if(isOff&&mins<o) next="hari ini 9:00 pagi"; else{var nd=(today+1)%7; while(OFFICE_DAYS.indexOf(nd)<0) nd=(nd+1)%7; next=(nd===(today+1)%7?"esok":HARI[nd])+" 9:00 pagi";} txt="Pejabat tutup · buka "+next+". WhatsApp tetap dibalas.";}
+    $("status").className="status "+(open?"open":"closed"); $("status").querySelector("span").textContent=txt;
+  })();
+
+  /* gallery lightbox */
+  var lb=$("lb"), lbImg=$("lbImg");
+  $("gal").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var im=b.querySelector("img");lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add("on");$("lbClose").focus();});
+  function closeLb(){lb.classList.remove("on");}
+  $("lbClose").addEventListener("click",closeLb); lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb();});
+
+  /* ===== borang ===== */
+  var form=$("qForm"), state={date:null}, counts={}, closed={};
+  function val(id){return $(id).value.trim();}
+  function checked(name){return Array.prototype.map.call(document.querySelectorAll('input[name="'+name+'"]:checked'),function(c){return c.value;});}
+  function telOk(){var n=val("tel").replace(/\D/g,"");return n.length>=9&&n.length<=13;}
+  function emailOk(){var e=val("email");return !e||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+  function dkey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function dLong(d){return HARI[d.getDay()]+", "+d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
+  function hasVeh(){var s=checked("servis");return s.indexOf("Motosikal")>-1||s.indexOf("Kereta")>-1;}
+
+  /* servis dari kad → tanda dalam borang */
+  document.querySelectorAll("a[data-svc]").forEach(function(a){a.addEventListener("click",function(){
+    var c=document.querySelector('input[name="servis"][value="'+a.getAttribute("data-svc")+'"]'); if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}));}});});
+
+  /* kalendar */
+  var calGrid=$("calGrid"), firstD=new Date(K.y,K.mo,K.d+MIN_DAYS_AHEAD), lastD=new Date(K.y,K.mo+MONTHS_AHEAD+1,0), view={y:firstD.getFullYear(),m:firstD.getMonth()};
+  function nTaken(d){return counts[dkey(d)]||0;}
+  function dayOff(d){return d<firstD||d>lastD||CLOSED_DAYS.indexOf(d.getDay())>-1||closed[dkey(d)]||nTaken(d)>=CAPACITY;}
+  function renderCal(){
+    $("calMonth").innerHTML=BULAN[view.m]+' <span>'+view.y+'</span>';
+    $("calPrev").disabled=(view.y===firstD.getFullYear()&&view.m===firstD.getMonth());
+    $("calNext").disabled=(new Date(view.y,view.m+1,1)>lastD);
+    var h="";[1,2,3,4,5,6,0].forEach(function(d){h+='<span class="cal-dow">'+HS[d]+'</span>';});
+    var first=new Date(view.y,view.m,1), lead=(first.getDay()+6)%7, days=new Date(view.y,view.m+1,0).getDate();
+    for(var i=0;i<lead;i++) h+='<span aria-hidden="true"></span>';
+    for(var n=1;n<=days;n++){
+      var d=new Date(view.y,view.m,n), t=nTaken(d), off=dayOff(d), full=!(d<firstD||d>lastD)&&(t>=CAPACITY||closed[dkey(d)]);
+      var cls="cday"+(full?" full":"")+(!off&&t===CAPACITY-1?" one":"")+(d.getTime()===todayD.getTime()?" today":"");
+      var lbl=dLong(d)+(full?" (penuh)":(!off&&t===CAPACITY-1?" (tinggal 1 slot)":""));
+      var pk=state.date&&state.date.getTime()===d.getTime();
+      h+='<button type="button" class="'+cls+'" data-d="'+n+'" aria-pressed="'+pk+'" aria-label="'+lbl+'"'+(off?' disabled':'')+'>'+n+'</button>';
+    }
+    calGrid.innerHTML=h;
+  }
+  calGrid.addEventListener("click",function(e){var b=e.target.closest(".cday");if(!b||b.disabled)return;
+    state.date=new Date(view.y,view.m,+b.getAttribute("data-d")); renderCal(); clearErr("f-tarikh");
+    $("calPick").innerHTML="Dipilih: <b>"+dLong(state.date)+"</b>"; update();});
+  $("calPrev").addEventListener("click",function(){view.m--;if(view.m<0){view.m=11;view.y--;}renderCal();});
+  $("calNext").addEventListener("click",function(){view.m++;if(view.m>11){view.m=0;view.y++;}renderCal();});
+  renderCal();
+
+  function fetchCounts(){
+    if(!SHEET_URL) return;
+    fetch(SHEET_URL+"?action=slots").then(function(r){return r.json();}).then(function(j){
+      counts=(j&&j.count)||{}; closed={}; ((j&&j.closed)||[]).forEach(function(k){closed[k]=1;});
+      if(state.date&&dayOff(state.date)){state.date=null;$("calPick").innerHTML='<span style="color:#B4321A">Tarikh pilihan tadi dah penuh. Sila pilih tarikh lain.</span>';}
+      renderCal(); update();
+    }).catch(function(){});
+  }
+  fetchCounts();
+
+  /* syarat medan */
+  function syncCond(){
+    var s=checked("servis");
+    $("c-barang").classList.toggle("on",s.indexOf("Barang rumah")>-1||s.indexOf("Barang pejabat")>-1||s.indexOf("Stor / gudang")>-1);
+    $("c-kenderaan").classList.toggle("on",hasVeh());
+    $("c-cc").classList.toggle("on",s.indexOf("Motosikal")>-1);
+  }
+
+  /* kad permohonan */
+  var refCode=null;
+  function refPreview(){var md=state.date?pad(state.date.getDate())+pad(state.date.getMonth()+1):"····";return "STS-"+md+"-"+(refCode||"····");}
+  function setT(id,v){var el=$(id);el.textContent=v||"—";el.classList.toggle("ph",!v);}
+  function update(){
+    var checks=[!!val("nama"),telOk(),checked("status").length>0,checked("servis").length>0,!!val("dari"),!!val("ke"),!!state.date];
+    var n=checks.filter(Boolean).length;
+    document.querySelectorAll("#meter i").forEach(function(b,i){b.classList.toggle("on",i<n);});
+    $("prog").textContent=n+"/7 lengkap"; $("refNo").textContent=refPreview();
+    setT("t-nama",val("nama")); setT("t-servis",checked("servis").join(", "));
+    setT("t-laluan",(val("dari")||val("ke"))?(val("dari")||"?")+" → "+(val("ke")||"?"):"");
+    setT("t-tarikh",state.date?dLong(state.date):"");
+  }
+  function setErr(id){var f=$(id);f.classList.add("bad");f.querySelector(".err").hidden=false;}
+  function clearErr(id){var f=$(id);if(!f)return;f.classList.remove("bad");var e=f.querySelector(".err");if(e)e.hidden=true;}
+  form.addEventListener("input",function(e){var f=e.target.closest(".f");if(f&&f.id)clearErr(f.id);update();});
+  form.addEventListener("change",function(e){var f=e.target.closest(".f");if(f&&f.id)clearErr(f.id);syncCond();update();});
+
+  var SAVE_KEY="setialog_quote_v1";
+  try{var sv=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(sv){["nama","tel","email"].forEach(function(k){if(sv[k])$(k).value=sv[k];});}}catch(e){}
+  syncCond(); update();
+
+  function validate(){
+    var firstBad=null;function bad(id){setErr(id);if(!firstBad)firstBad=id;}
+    if(!val("nama"))bad("f-nama"); if(!telOk())bad("f-tel"); if(!emailOk())bad("f-email");
+    if(!checked("status").length)bad("f-status"); if(!checked("servis").length)bad("f-servis");
+    if(!val("dari"))bad("f-dari"); if(!val("ke"))bad("f-ke");
+    if(hasVeh()&&!val("model"))bad("f-model");
+    if(!state.date)bad("f-tarikh");
+    return firstBad;
+  }
+  function genCode(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<4;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s;}
+  function buildMsg(ref){
+    var s=checked("servis"), L=["Salam Setia Teguh, saya nak mohon sebut harga.","No. Rujukan: "+ref,"",
+      "Nama: "+val("nama"),"No. Tel: "+val("tel")];
+    if(val("email"))L.push("Email: "+val("email"));
+    L.push("Status: "+checked("status").join(""),"Servis: "+s.join(", "),"Dari: "+val("dari"),"Ke: "+val("ke"),
+      "Tarikh packing pilihan: "+dLong(state.date));
+    if($("c-barang").classList.contains("on")){if(val("rumah"))L.push("Jenis premis: "+val("rumah"));if(val("anggaran"))L.push("Anggaran barang: "+val("anggaran"));}
+    if(hasVeh()){L.push("Kenderaan: "+val("model")+(val("plat")?" ("+val("plat").toUpperCase()+")":"")+(checked("cc").length?" · "+checked("cc")[0]:""));}
+    if(val("catatan"))L.push("Catatan: "+val("catatan"));
+    return L.join("\n");
+  }
+  var lastMsg="", lastLink="";
+  $("sendWa").addEventListener("click",function(e){
+    var bad=validate();
+    if(bad){e.preventDefault();$(bad).scrollIntoView({block:"center",behavior:"smooth"});return;}
+    refCode=genCode(); var ref=refPreview(); $("refNo").textContent=ref;
+    lastMsg=buildMsg(ref); lastLink="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lastMsg);
+    this.href=lastLink; $("againWa").href=lastLink;
+    try{localStorage.setItem(SAVE_KEY,JSON.stringify({nama:val("nama"),tel:val("tel"),email:val("email")}));}catch(err){}
+    if(SHEET_URL){
+      var p={action:"submit",ref:ref,date:dkey(state.date),nama:val("nama"),tel:val("tel"),email:val("email"),kategori:checked("status").join(""),
+        servis:checked("servis"),dari:val("dari"),ke:val("ke"),rumah:$("c-barang").classList.contains("on")?val("rumah"):"",
+        anggaran:$("c-barang").classList.contains("on")?val("anggaran"):"",model:hasVeh()?val("model"):"",plat:hasVeh()?val("plat").toUpperCase():"",
+        cc:checked("cc").join(""),catatan:val("catatan"),hp:val("hp_web")};
+      try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).catch(function(){});}catch(err){}
+      counts[p.date]=(counts[p.date]||0)+1;
+    }
+    $("doneRef").textContent=ref; $("done").classList.add("on"); $("msgPreview").hidden=true; $("copied").textContent="";
+  });
+  form.addEventListener("submit",function(e){e.preventDefault();$("sendWa").click();});
+  $("newBtn").addEventListener("click",function(){
+    ["dari","ke","rumah","anggaran","model","plat","catatan"].forEach(function(k){$(k).value="";});
+    document.querySelectorAll('input[name="servis"],input[name="cc"]').forEach(function(c){c.checked=false;});
+    state.date=null; refCode=null; $("calPick").innerHTML=""; $("done").classList.remove("on"); renderCal(); syncCond(); update(); fetchCounts();
+    $("mohon").scrollIntoView({behavior:"smooth"});
+  });
+  function copyText(text,outId,ok,el){var out=$(outId);function fb(){if(el){el.hidden=false;var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}out.textContent="Teks dah ditanda. Tekan lama dan pilih Copy.";}
+    try{navigator.clipboard.writeText(text).then(function(){out.textContent=ok;},fb);}catch(e){fb();}}
+  $("copyBtn").addEventListener("click",function(){var pre=$("msgPreview");pre.textContent=lastMsg;copyText(lastMsg,"copied","Mesej disalin. Tampal di WhatsApp 014-679 5035.",pre);});
+  $("copyAddr").addEventListener("click",function(){copyText("Setia Teguh Services, Lot 8-1, Tingkat 8, Suria Sabah Shopping Mall, Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah","addrCopied","Alamat disalin.",document.querySelector(".addr"));});
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Admin — Setia Teguh Services</title>
+<title>Admin — SETIAPACK</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B1F15">
 <link rel="manifest" href="manifest.webmanifest">
@@ -181,9 +181,9 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
 
 <section id="login">
   <form class="lg" id="loginForm">
-    <img src="icons/icon-192.png" alt="SETIALOG" width="84" height="84" style="border-radius:20px">
+    <img src="icons/icon-192.png" alt="SETIAPACK" width="84" height="84" style="border-radius:20px">
     <h1>Dashboard Admin</h1>
-    <p>Setia Teguh Services</p>
+    <p>SETIAPACK</p>
     <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" aria-label="PIN admin" maxlength="8">
     <label><input type="checkbox" id="remember" checked> Ingat PIN pada telefon ini</label>
     <button class="btn go full" type="submit" id="loginBtn">Masuk</button>
@@ -194,7 +194,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
 <div id="app" class="hide">
   <header class="bar"><div class="in">
     <img src="../img/logo-white.png" alt="" width="47" height="34">
-    <div><b>Setia Teguh</b><small id="sync">—</small></div>
+    <div><b>SETIAPACK</b><small id="sync">—</small></div>
     <span class="demo hide" id="demoTag">MOD DEMO</span>
     <span class="sp"></span>
     <button class="ibtn" id="refresh" aria-label="Refresh"><svg><use href="#i-ref"/></svg></button>
@@ -276,7 +276,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
         catatan:rnd(3)?"":"Rumah tingkat 3 tiada lif",harga:harga,kapal:["Dalam penghantaran","Selesai","Packing selesai"].indexOf(st)>-1?addDays(date,4):"",nota:"",upd:"",wa:""});
     }
     var w=rows[3],wd=addDays(t,6),wo=dObj(wd); w.nota="⚠ Tarikh packing dah penuh/tutup masa permohonan dihantar — perlu tukar tarikh."; w.status="Baru"; w.date=wd; w.harga=""; w.kapal=""; w.masa=addDays(t,-1)+" 20:14"; w.ref="STS-"+("0"+wo.d).slice(-2)+("0"+wo.m).slice(-2)+"-K7QM";
-    return {ok:true,business:"Setia Teguh Services",today:t,capacity:2,statuses:STATUSES,bookings:rows,closed:[{date:addDays(t,9),sebab:"Cuti umum"}]};
+    return {ok:true,business:"SETIAPACK",today:t,capacity:2,statuses:STATUSES,bookings:rows,closed:[{date:addDays(t,9),sebab:"Cuti umum"}]};
   }
   function demoApi(b){
     return new Promise(function(res){setTimeout(function(){
@@ -414,17 +414,17 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
   function svcText(b){return b.servis+(b.model?" ("+b.model+(b.plat?", "+b.plat:"")+")":"");}
   var TPL=[
     {k:"terima",t:"Terima kasih & sahkan butiran",s:"Status → Dihubungi",need:null,to:"Dihubungi",from:["Baru"],
-     m:function(b){return "Assalamualaikum / Salam sejahtera "+first(b.nama)+",\n\nTerima kasih kerana memohon sebut harga dengan Setia Teguh Services 🙏\n\nNo. Rujukan: "+b.ref+"\nServis: "+svcText(b)+"\nLaluan: "+b.dari+" → "+b.ke+"\nTarikh packing pilihan: "+dLong(b.date)+"\n\nKami akan semak dan hubungi anda untuk sebut harga. Kalau ada gambar barang, boleh hantar di sini ya.";}},
+     m:function(b){return "Assalamualaikum / Salam sejahtera "+first(b.nama)+",\n\nTerima kasih kerana memohon sebut harga dengan SETIAPACK 🙏\n\nNo. Rujukan: "+b.ref+"\nServis: "+svcText(b)+"\nLaluan: "+b.dari+" → "+b.ke+"\nTarikh packing pilihan: "+dLong(b.date)+"\n\nKami akan semak dan hubungi anda untuk sebut harga. Kalau ada gambar barang, boleh hantar di sini ya.";}},
     {k:"harga",t:"Hantar sebut harga",s:"Perlu isi harga · Status → Sebut harga dihantar",need:"harga",to:"Sebut harga dihantar",from:["Baru","Dihubungi"],
      m:function(b){return "Salam "+first(b.nama)+",\n\nBerikut sebut harga untuk permohonan "+b.ref+":\n\nServis: "+svcText(b)+"\nLaluan: "+b.dari+" → "+b.ke+"\nTarikh packing: "+dLong(b.date)+"\n\n*Jumlah: "+rm(b.harga)+"*\n\nHarga ikut harga shipping semasa. Tarikh kapal akan dimaklumkan selepas pengesahan.\n\nBalas *SETUJU* untuk sahkan tempahan. Terima kasih!";}},
     {k:"sahkan",t:"Sahkan tarikh packing",s:"Status → Disahkan",need:null,to:"Disahkan",from:["Baru","Dihubungi","Sebut harga dihantar"],
-     m:function(b){return "Salam "+first(b.nama)+",\n\nTempahan anda dengan Setia Teguh Services telah *DISAHKAN* ✅\n\nNo. Rujukan: "+b.ref+"\nTarikh packing: "+dLong(b.date)+"\nLokasi: "+b.dari+"\nDestinasi: "+b.ke+(b.harga!==""?"\nJumlah: "+rm(b.harga):"")+"\n\nPasukan kami akan hubungi anda sehari sebelum packing. Terima kasih!";}},
+     m:function(b){return "Salam "+first(b.nama)+",\n\nTempahan anda dengan SETIAPACK telah *DISAHKAN* ✅\n\nNo. Rujukan: "+b.ref+"\nTarikh packing: "+dLong(b.date)+"\nLokasi: "+b.dari+"\nDestinasi: "+b.ke+(b.harga!==""?"\nJumlah: "+rm(b.harga):"")+"\n\nPasukan kami akan hubungi anda sehari sebelum packing. Terima kasih!";}},
     {k:"esok",t:"Peringatan packing esok",s:"Untuk job esok",need:null,to:null,from:null,
-     m:function(b){return "Salam "+first(b.nama)+",\n\nPeringatan mesra: pasukan Setia Teguh akan datang untuk packing pada *"+dLong(b.date)+"* di "+b.dari+".\n\nNo. Rujukan: "+b.ref+"\n\nMohon pastikan ada orang di lokasi. Balas *YA* untuk sahkan. Terima kasih!";}},
+     m:function(b){return "Salam "+first(b.nama)+",\n\nPeringatan mesra: pasukan SETIAPACK akan datang untuk packing pada *"+dLong(b.date)+"* di "+b.dari+".\n\nNo. Rujukan: "+b.ref+"\n\nMohon pastikan ada orang di lokasi. Balas *YA* untuk sahkan. Terima kasih!";}},
     {k:"kapal",t:"Maklum tarikh kapal",s:"Perlu isi tarikh kapal · Status → Dalam penghantaran",need:"kapal",to:"Dalam penghantaran",from:["Disahkan","Packing selesai"],
      m:function(b){return "Salam "+first(b.nama)+",\n\nBarang anda ("+b.ref+") dijadualkan naik kapal pada *"+dLong(b.kapal)+"* 🚢\n\nDestinasi: "+b.ke+"\n\nKami akan maklumkan bila barang tiba untuk penghantaran ke pintu. Terima kasih!";}},
     {k:"selesai",t:"Terima kasih — selesai",s:"Status → Selesai",need:null,to:"Selesai",from:["Dalam penghantaran","Packing selesai"],
-     m:function(b){return "Salam "+first(b.nama)+",\n\nPenghantaran "+b.ref+" telah selesai. Terima kasih kerana memilih Setia Teguh Services 🙏\n\nKalau ada saudara atau rakan yang nak pindah, boleh kongsikan nombor kami: "+WA_BIZ+".";}}
+     m:function(b){return "Salam "+first(b.nama)+",\n\nPenghantaran "+b.ref+" telah selesai. Terima kasih kerana memilih SETIAPACK 🙏\n\nKalau ada saudara atau rakan yang nak pindah, boleh kongsikan nombor kami: "+WA_BIZ+".";}}
   ];
 
   /* ---------- drawer ---------- */

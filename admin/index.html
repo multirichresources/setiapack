@@ -583,7 +583,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
     var s=sett(),logo=new URL("../img/logo.png",location.href).href,tot=doc.jenis==="RES"?r2(doc.jumlah):itemsTotal(doc.items);
     var br=function(t){return esc(t||"").replace(/\n/g,"<br>");};
     var penerimaLines=String(doc.penerima||"").split("\n");
-    var head='<div class="hd"><img class="logo" src="'+logo+'" alt=""><div class="co"><b>'+esc(s.company)+'</b><br>'+br(s.address)+(doc.jenis==="SH"?'<br><br>'+esc(s.phone):'<br>Tel : '+esc(s.phone))+'<br>'+(doc.jenis==="SH"?'':'<br>')+'Email : <span class="em'+(doc.jenis==="SH"?'':' g')+'">'+esc(s.email)+'</span>'+(doc.jenis==="SH"?'<br>NO MOF '+esc(s.mof):'')+'</div></div>';
+    var head='<div class="hd"><img class="logo" src="'+logo+'" alt=""><div class="co"><b>'+esc(s.company)+'</b><br>'+br(s.address)+(doc.jenis==="SH"?'<br><br>'+esc(s.phone):'<br>Tel : '+esc(s.phone))+'<br>'+(doc.jenis==="SH"?'':'<br>')+'Email : <span class="em'+(doc.jenis==="SH"?'':' g')+'">'+esc(s.email)+'</span>'+(s.website?'<br>Web : <span class="em'+(doc.jenis==="SH"?'':' g')+'">'+esc(s.website)+'</span>':'')+(doc.jenis==="SH"?'<br>NO MOF '+esc(s.mof):'')+'</div></div>';
     if(doc.jenis==="INV")return head+invBody(doc,A,s,tot,br,penerimaLines);
     if(doc.jenis==="RES")return head+resBody(doc,A,s,tot,br);
     var title=doc.jenis==="SH"?"":'<div class="ttl">'+(doc.jenis==="INV"?"INVOIS":"RESIT RASMI")+'</div>';
@@ -784,7 +784,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
 
   /* ---------- tetapan dokumen ---------- */
   function openSettings(){
-    var s=sett(),keys=[["company","Nama syarikat (kepala surat)"],["address","Alamat",1],["phone","Telefon"],["email","Email"],["mof","No. MOF"],["tagline","Slogan atas tandatangan"],["signer","Nama penandatangan"],["position","Jawatan"],["validityDays","Tempoh sah sebut harga (hari)"],["bankName","Bank"],["bankAccName","Nama akaun"],["bankAccNo","No. akaun"]];
+    var s=sett(),keys=[["company","Nama syarikat (kepala surat)"],["address","Alamat",1],["phone","Telefon"],["email","Email"],["website","Website"],["mof","No. MOF"],["tagline","Slogan atas tandatangan"],["signer","Nama penandatangan"],["position","Jawatan"],["validityDays","Tempoh sah sebut harga (hari)"],["bankName","Bank"],["bankAccName","Nama akaun"],["bankAccNo","No. akaun"]];
     ED=null;$("ed").innerHTML='<div class="ed-bar"><button type="button" class="btn ghost sm" data-ed="close">Tutup</button><b>Tetapan dokumen</b><span class="sp"></span><button type="button" class="btn go sm" id="setSave">Simpan</button></div><div class="ed-body"><section class="edit">'+
       keys.map(function(k){return fld(k[1],k[2]?'<textarea data-s="'+k[0]+'" rows="4">'+esc(s[k[0]])+'</textarea>':'<input data-s="'+k[0]+'" value="'+esc(s[k[0]])+'">');}).join("")+'</section>'+
       '<section class="edit"><h4 style="margin:0">Gambar</h4><p class="sub" style="margin:0">Disimpan dalam sistem, hanya boleh dilihat selepas login PIN.</p>'+
@@ -801,7 +801,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
         api({op:"putAsset",key:key,data:url}).then(function(){if(!ASSETS)ASSETS={};ASSETS[key]=url;$("pv-"+key).innerHTML='<img src="'+url+'" alt="">';toast("Gambar disimpan.");}).catch(function(e){toast((e&&e.msg)||e,true);});};im.src=rd.result;};rd.readAsDataURL(f);});});
   }
 
-  var DEF_SET={company:"SETIA TEGUH SERVICES",address:"8-1, TINGKAT 8,\nSURIA SABAH SHOPPING MALL,\nNO 1, JALAN TUN FUAD STEPHENS,\n88000 KOTA KINABALU, SABAH.",phone:"088 366728 / 014 6795035",email:"setialog2020@gmail.com",mof:"357-2000039929",tagline:"Partner yours move",signer:"ABDUL ALIP TAMAN",position:"Pengurus",validityDays:7,bankName:"PUBLIC BANK",bankAccName:"SETIA TEGUH SERVICES",bankAccNo:"381 025 8035"};
+  var DEF_SET={company:"SETIA TEGUH SERVICES",address:"8-1, TINGKAT 8,\nSURIA SABAH SHOPPING MALL,\nNO 1, JALAN TUN FUAD STEPHENS,\n88000 KOTA KINABALU, SABAH.",phone:"088 366728 / 014 6795035",email:"setialog2020@gmail.com",website:"setiapack.my",mof:"357-2000039929",tagline:"Partner yours move",signer:"ABDUL ALIP TAMAN",position:"Pengurus",validityDays:7,bankName:"PUBLIC BANK",bankAccName:"SETIA TEGUH SERVICES",bankAccNo:"381 025 8035"};
   $("ed").addEventListener("input",edInput);$("ed").addEventListener("change",edInput);
   $("ed").addEventListener("click",function(e){var b=e.target.closest("[data-ed]");if(b){e.preventDefault();edAction(b.getAttribute("data-ed"),b);return;}
     var dc=e.target.closest(".job[data-doc]");if(dc&&ED){var x=(D.docs||[]).filter(function(y){return y.no===dc.getAttribute("data-doc");})[0];if(x)openEditor(x);}});

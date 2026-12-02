@@ -557,7 +557,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
   function invToRes(inv){
     var baki=r2(itemsTotal(inv.items)-paidFor(inv.no));
     return {jenis:"RES",noManual:suggestNo("RES"),tarikh:D.today,permohonan:inv.permohonan,berkait:inv.no,penerima:(inv.penerima||"").split("\n")[0].replace(/[.,]\s*$/,""),
-      jumlah:baki>0?baki:0,kaedah:KAEDAH[0],rujBayar:"",bagi:"Bayaran bagi Invois "+dispNo(inv)+(inv.per?" — "+inv.per:""),status:"Sah"};
+      jumlah:baki>0?baki:0,kaedah:KAEDAH[0],rujBayar:"",bagi:(inv.per||"Bayaran bagi Invois "+dispNo(inv))+"\nRujukan : Invois "+dispNo(inv),status:"Sah"};
   }
 
   /* ---------- simpan ---------- */
@@ -583,8 +583,9 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
     var s=sett(),logo=new URL("../img/logo.png",location.href).href,tot=doc.jenis==="RES"?r2(doc.jumlah):itemsTotal(doc.items);
     var br=function(t){return esc(t||"").replace(/\n/g,"<br>");};
     var penerimaLines=String(doc.penerima||"").split("\n");
-    var head='<div class="hd"><img class="logo" src="'+logo+'" alt=""><div class="co"><b>'+esc(s.company)+'</b><br>'+br(s.address)+(doc.jenis==="SH"?'<br><br>'+esc(s.phone):'<br>Tel : '+esc(s.phone))+'<br>'+(doc.jenis==="SH"?'':'<br>')+'Email : <span class="em">'+esc(s.email)+'</span>'+(doc.jenis==="SH"?'<br>NO MOF '+esc(s.mof):'')+'</div></div>';
+    var head='<div class="hd"><img class="logo" src="'+logo+'" alt=""><div class="co"><b>'+esc(s.company)+'</b><br>'+br(s.address)+(doc.jenis==="SH"?'<br><br>'+esc(s.phone):'<br>Tel : '+esc(s.phone))+'<br>'+(doc.jenis==="SH"?'':'<br>')+'Email : <span class="em'+(doc.jenis==="SH"?'':' g')+'">'+esc(s.email)+'</span>'+(doc.jenis==="SH"?'<br>NO MOF '+esc(s.mof):'')+'</div></div>';
     if(doc.jenis==="INV")return head+invBody(doc,A,s,tot,br,penerimaLines);
+    if(doc.jenis==="RES")return head+resBody(doc,A,s,tot,br);
     var title=doc.jenis==="SH"?"":'<div class="ttl">'+(doc.jenis==="INV"?"INVOIS":"RESIT RASMI")+'</div>';
     var meta='<div class="meta">'+(doc.jenis==="SH"?'TARIKH '+fmtD(doc.tarikh)+(doc.ruj?'<br>RUJ : '+esc(doc.ruj):''):
       (doc.jenis==="INV"?'NO. INVOIS : '+esc(doc.no||"(draf)")+'<br>TARIKH : '+fmtD(doc.tarikh)+'<br>TARIKH AKHIR : '+fmtD(doc.akhir)+(doc.ruj?'<br>RUJ : '+esc(doc.ruj):'')+(doc.berkait?'<br>SEBUT HARGA : '+esc(doc.berkait):''):
@@ -622,6 +623,17 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
     h+='<div class="foot">'+sig+pay+'</div>';
     return h;
   }
+  function wordsSahaja(v){v=r2(v);var rg=Math.floor(v),sen=Math.round((v-rg)*100),t=rg?kata(rg).toLowerCase():"";
+    if(sen)t+=(t?" ringgit dan ":"")+kata(sen).toLowerCase()+" sen";t=(t||"kosong")+" sahaja";return t.charAt(0).toUpperCase()+t.slice(1);}
+  function resBody(doc,A,s,tot,br){
+    var h='<div class="band">RESIT BAYARAN</div><div class="row2"><table class="kv2"><tr><td>PENERIMA</td><td>: <b>'+esc(s.bankAccName)+'</b></td></tr><tr><td>NO. AKAUN</td><td>: '+esc(s.bankAccNo)+'<br>&nbsp;&nbsp;'+esc(s.bankName)+'</td></tr></table>'+
+      '<table class="kv2 rt2"><tr><td><b>No. RESIT</b></td><td><b>: '+esc(doc.noManual||"")+'</b></td></tr><tr><td>TARIKH</td><td>: '+fmtD(doc.tarikh)+'</td></tr></table></div>';
+    h+='<table class="kv2 rb"><tr><td>TERIMA DARI</td><td>: '+esc(doc.penerima)+'</td></tr><tr><td>PERKARA</td><td>: '+br(doc.bagi).replace(/<br>/g,'<br>&nbsp;&nbsp;')+'</td></tr>'+
+      '<tr><td>JUMLAH</td><td>: <b>RM '+money(tot)+'</b> ( '+esc(wordsSahaja(tot))+' )</td></tr></table>';
+    h+='<div class="ivsig" style="margin-top:46px">'+(A&&A.signature?'<img src="'+A.signature+'" alt="">':'<div style="height:56px"></div>')+'<div class="ln"></div><div class="tg2">'+esc(String(s.tagline||"").toUpperCase())+'</div><div class="nm">'+esc(s.signer)+'<br>'+esc(s.position)+'</div></div>';
+    if(doc.status==="Batal")h+='<div class="void">BATAL</div>';
+    return h;
+  }
   function invBody(doc,A,s,tot,br,pl){
     var h='<div class="band">INVOICE</div><div class="row2"><div class="to"><b>'+br(pl.join("\n"))+'</b>'+(doc.attn?'<br>ATTN: '+esc(doc.attn):'')+'</div>'+
       '<div class="meta"><b>INV NO : '+esc(doc.noManual||"")+'</b><br><span class="nb">TARIKH : '+fmtD(doc.tarikh)+(doc.noPO?'<br>NO PO : '+esc(doc.noPO):'')+'</span></div></div>';
@@ -639,7 +651,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
   }
   function fmtD(iso){if(!iso)return "—";var o=dObj(iso);return o.d+" "+["JAN","FEB","MAC","APR","MEI","JUN","JUL","OGO","SEP","OKT","NOV","DIS"][o.m-1]+" "+o.y;}
   var DOC_CSS='@page{size:A4;margin:14mm 15mm}*{box-sizing:border-box}body{margin:0;font:10.5pt/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
-    '.pg{max-width:180mm;margin:0 auto;position:relative}.hd{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{height:64px}.co{text-align:right;font-size:9.5pt}.em{color:#B7791F}'+
+    '.pg{max-width:180mm;margin:0 auto;position:relative}.hd{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{height:64px}.co{text-align:right;font-size:9.5pt}.em{color:#B7791F}.em.g{color:#4E9A2A}'+
     '.ttl{font:700 18pt/1 Calibri,Arial,sans-serif;letter-spacing:.08em;margin:14px 0 4px}.row2{display:flex;justify-content:space-between;gap:20px;margin:14px 0 10px}.to{font-size:10pt}.meta{text-align:right;font-weight:700;font-size:10pt;white-space:nowrap}.meta .no{font-weight:400;font-size:9pt;color:#555}'+
     'p{margin:8px 0}.per{font-weight:700;font-size:10pt}.hl{background:#FCE9A8;padding:3px 6px;font-size:10pt;margin:6px 0}'+
     'table{border-collapse:collapse;width:100%}.jd td{border:1px solid #333;padding:2px 6px;font-size:9.5pt;width:25%}'+
@@ -654,6 +666,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
     '.iv th{background:#C6E0B4;border:0!important}.bl{display:inline-block;width:34px;text-align:center;vertical-align:top}.ivt{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;font-size:10pt}.ivt.sm{margin-top:6px}'+
     '.tbox{background:#C6E0B4;padding:5px 26px;font-weight:700;white-space:nowrap}.ivpay{display:flex;align-items:center;gap:18px;margin-top:22px;font-size:10pt}.ivpay img{width:92px}'+
     '.ivsig{margin-top:14px;font-size:9.5pt}.ivsig img{height:62px;display:block}.ivsig .ln{width:170px;border-top:1px solid #333}.tg2{font:700 9.5pt Georgia,serif;color:#4E9A2A;letter-spacing:.03em}.ivsig .nm{color:#333;margin-top:2px}'+
+    '.kv2{width:auto;font-size:9.5pt}.kv2 td{padding:1px 4px;vertical-align:top}.kv2 td:first-child{padding-right:12px;white-space:nowrap}.rt2{align-self:flex-start}.rb{margin-top:26px}'+
     '@media screen{body{background:#888;padding:20px}.pg{background:#fff;padding:14mm 15mm;max-width:210mm;min-height:297mm;box-shadow:0 4px 20px rgba(0,0,0,.3)}}';
   function printDoc(doc){
     var w=window.open("","_blank");if(!w){toast("Benarkan pop-up untuk buka PDF.",true);return;}
@@ -698,9 +711,10 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
       '<button type="button" class="btn sm" data-ed="pdf">PDF</button><button type="button" class="btn go sm" data-ed="save">Simpan</button></div><div class="ed-body">';
     var st=DOC_ST[d.jenis];
     if(d.jenis==="RES"){
-      h+='<section class="edit">'+fld("No. Resit",inp("noManual",d.noManual,"text","cth: R26-0001"))+'<div class="two">'+fld("Tarikh",inp("tarikh",d.tarikh,"date"))+fld("Status",'<select data-k="status">'+st.map(function(s){return '<option'+(s===d.status?' selected':'')+'>'+s+'</option>';}).join("")+'</select>')+'</div>'+
-        fld("Diterima daripada",inp("penerima",d.penerima))+'<div class="two">'+fld("Jumlah diterima (RM)",inp("jumlah",d.jumlah,"number"))+fld("Kaedah",'<select data-k="kaedah">'+KAEDAH.map(function(s){return '<option'+(s===d.kaedah?' selected':'')+'>'+s+'</option>';}).join("")+'</select>')+'</div>'+
-        fld("No. rujukan transaksi (pilihan)",inp("rujBayar",d.rujBayar,"text","cth: no. FPX / cek"))+fld("Bagi",ta("bagi",d.bagi,2))+'</section>';
+      h+='<section class="edit"><div class="two">'+fld("No. Resit",inp("noManual",d.noManual,"text","cth: STS26-228"))+fld("Tarikh",inp("tarikh",d.tarikh,"date"))+'</div>'+
+        fld("Terima dari",inp("penerima",d.penerima,"text","cth: BONG ANN NIE"))+fld("Perkara",ta("bagi",d.bagi,3,"Hantar barang dan kereta KCH-PKG\nRujukan : Bayaran penuh"))+
+        '<div class="two">'+fld("Jumlah (RM)",inp("jumlah",d.jumlah,"number"))+fld("Status",'<select data-k="status">'+st.map(function(s){return '<option'+(s===d.status?' selected':'')+'>'+s+'</option>';}).join("")+'</select>')+'</div>'+
+        '<div class="edtot"><span>Dalam perkataan</span><b id="edTot">RM '+money(d.jumlah)+'</b><small id="edWords">'+wordsSahaja(d.jumlah)+'</small></div></section>';
     }else{
       h+='<section class="edit"><h4 style="margin:0">Kepala dokumen</h4><div class="two">'+fld("Tarikh",inp("tarikh",d.tarikh,"date"))+(d.jenis==="INV"?fld("No. Invois",inp("noManual",d.noManual,"text","cth: STS26-1086")):fld("Sah (hari)",inp("sah",d.sah,"number")))+'</div>'+
         '<div class="two">'+(d.jenis==="INV"?fld("No. PO (pilihan)",inp("noPO",d.noPO)):fld("Ruj",inp("ruj",d.ruj,"text","cth: KONTENA")))+fld("Status",'<select data-k="status">'+st.map(function(s){return '<option'+(s===d.status?' selected':'')+(d.jenis==="INV"&&s!=="Batal"&&s!==d.status?' disabled':'')+'>'+s+'</option>';}).join("")+'</select>')+'</div>'+
@@ -734,6 +748,7 @@ h4{margin:18px 0 4px;font:800 14px var(--fh);font-stretch:85%;text-transform:upp
   function edInput(e){var el=e.target,k=el.getAttribute&&el.getAttribute("data-k");if(!k||!ED)return;
     setPath(ED,k,el.type==="checkbox"?el.checked:el.value);
     if(el.type==="checkbox"){var y=$("ed").scrollTop;renderEditor();$("ed").scrollTop=y;return;}
+    if(k==="jumlah"&&ED.jenis==="RES"){$("edTot").textContent="RM "+money(ED.jumlah);$("edWords").textContent=wordsSahaja(ED.jumlah);}
     if(/^items\./.test(k)){var t=itemsTotal(ED.items);$("edTot").textContent="RM "+money(t);$("edWords").textContent=ringgitWords(t);
       var idx=+k.split(".")[1],it=ED.items[idx],box=el.closest(".item");if(box)box.querySelector(".mono").textContent="RM "+money(r2((Number(it.kadar)||0)*(Number(it.kuantiti)||0)));}}
   function validDoc(d){
